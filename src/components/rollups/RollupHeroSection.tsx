@@ -147,12 +147,14 @@ export const RollupHeroSection: React.FC = () => {
             {/* Desktop & Tablet: landscape composition with natural edge blending */}
             <source
               media="(min-width: 640px)"
-              srcSet="/assets/astrav_automated_rollup_hero.webp 1x, /assets/astrav_automated_rollup_hero.webp 2x"
+              srcSet="/assets/astrav_automated_rollup_hero.webp"
+              sizes="(min-width: 1536px) 1040px, (min-width: 1024px) 58vw, 620px"
               type="image/webp"
             />
             {/* Mobile: dedicated high-clarity retina mobile visual with rounded corners */}
             <source
-              srcSet="/assets/astrav_automated_rollup_mobile.webp 1x, /assets/astrav_automated_rollup_mobile.webp 2x"
+              srcSet="/assets/astrav_automated_rollup_mobile.webp"
+              sizes="100vw"
               type="image/webp"
             />
             <img
