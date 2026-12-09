@@ -497,12 +497,14 @@ export const ConnectedWorkflowSection: React.FC = () => {
             {/* Desktop and Tablet: landscape Command Center composition */}
             <source
               media="(min-width: 640px)"
-              srcSet="/assets/astrav_command_center_hero.webp 1x, /assets/astrav_command_center_hero.webp 2x"
+              srcSet="/assets/astrav_command_center_hero.webp"
+              sizes="(min-width: 1536px) 1040px, (min-width: 1024px) 58vw, 100vw"
               type="image/webp"
             />
             {/* Mobile: responsive high-clarity retina mobile visual */}
             <source
-              srcSet="/assets/astrav_command_center_mobile.webp 1x, /assets/astrav_command_center_mobile.webp 2x"
+              srcSet="/assets/astrav_command_center_mobile.webp"
+              sizes="100vw"
               type="image/webp"
             />
             <img
