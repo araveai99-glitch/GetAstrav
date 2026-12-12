@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Layers, ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
@@ -216,11 +216,17 @@ export const Navbar: React.FC = () => {
       >
         {/* LEFT: Brand Logo - Astrav */}
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-orange text-white p-0.5 shadow-sm shadow-brand-orange/30 group-hover:scale-105 transition-transform flex items-center justify-center shrink-0">
-            <div className="w-full h-full bg-brand-orange rounded-[9px] sm:rounded-[10px] flex items-center justify-center">
-              <Layers className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 text-white" />
-            </div>
-          </div>
+          <picture className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
+            <source srcSet="/assets/astrav-logo.webp" type="image/webp" />
+            <img
+              src="/assets/astrav-logo.png"
+              alt="Astrav Logo"
+              width={40}
+              height={40}
+              className="w-full h-full object-contain select-none"
+              decoding="async"
+            />
+          </picture>
           <div className="flex flex-col">
             <span className="font-heading font-extrabold text-[15px] sm:text-xl tracking-tight text-espresso leading-none group-hover:text-brand-orange transition-colors">
               Astrav

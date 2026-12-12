@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Layers, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
 
@@ -19,11 +19,18 @@ export const Footer: React.FC = () => {
         >
           <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange via-brand-yellow to-brand-green p-0.5 shadow-warm-sm flex items-center justify-center">
-                <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                  <Layers className="w-5.5 h-5.5 text-brand-orange" />
-                </div>
-              </div>
+              <picture className="w-10 h-10 shrink-0 flex items-center justify-center">
+                <source srcSet="/assets/astrav-logo.webp" type="image/webp" />
+                <img
+                  src="/assets/astrav-logo.png"
+                  alt="Astrav Logo"
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-contain select-none"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </picture>
               <span className="font-extrabold text-2xl text-espresso tracking-tight">Astrav</span>
             </div>
             <p className="text-base sm:text-lg text-terracotta leading-relaxed max-w-xl font-normal text-left sm:text-justify">

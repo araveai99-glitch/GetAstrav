@@ -147,18 +147,20 @@ export const RollupHeroSection: React.FC = () => {
             {/* Desktop & Tablet: landscape composition with natural edge blending */}
             <source
               media="(min-width: 640px)"
-              srcSet="/assets/astrav_automated_rollup_hero.webp"
-              sizes="(min-width: 1536px) 1040px, (min-width: 1024px) 58vw, 620px"
+              srcSet="/assets/astrav_automated_rollup_hero.webp 1920w"
+              sizes="(min-width: 1840px) 998px, (min-width: 1024px) calc((100vw - 120px) * 0.58), (min-width: 668px) 620px, calc(100vw - 48px)"
               type="image/webp"
             />
             {/* Mobile: dedicated high-clarity retina mobile visual with rounded corners */}
             <source
-              srcSet="/assets/astrav_automated_rollup_mobile.webp"
-              sizes="100vw"
+              srcSet="/assets/astrav_automated_rollup_mobile.webp 1200w"
+              sizes="(min-width: 572px) 540px, calc(100vw - 32px)"
               type="image/webp"
             />
             <img
               src="/assets/astrav_automated_rollup_hero.png"
+              srcSet="/assets/astrav_automated_rollup_hero.png 1920w"
+              sizes="(min-width: 1840px) 998px, (min-width: 1024px) calc((100vw - 120px) * 0.58), (min-width: 668px) 620px, calc(100vw - 48px)"
               alt="Astrav Automated Progress Rollups - Live progress monitoring across tasks, projects, and goals"
               width={1920}
               height={1223}
