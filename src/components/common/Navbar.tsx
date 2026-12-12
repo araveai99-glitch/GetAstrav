@@ -657,13 +657,12 @@ export const Navbar: React.FC = () => {
                   return (
                     <div
                       key={category.id}
-                      className={`rounded-xl border transition-all overflow-hidden bg-white shadow-warm-2xs ${
-                        isAnySubActive
+                      className={`rounded-xl border transition-all overflow-hidden bg-white shadow-warm-2xs ${isAnySubActive
                           ? 'border-brand-orange/50 ring-1 ring-brand-orange/20'
                           : isExpanded
-                          ? 'border-brand-orange/30'
-                          : 'border-brand-peach/80'
-                      }`}
+                            ? 'border-brand-orange/30'
+                            : 'border-brand-peach/80'
+                        }`}
                     >
                       {/* Category Header Button */}
                       <button
@@ -671,26 +670,23 @@ export const Navbar: React.FC = () => {
                         onClick={() => toggleCategory(category.id)}
                         aria-expanded={isExpanded}
                         aria-controls={`mobile-nav-${category.id}`}
-                        className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer select-none ${
-                          isExpanded
+                        className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer select-none ${isExpanded
                             ? 'bg-brand-orange-light/35 text-espresso'
                             : 'hover:bg-brand-orange-light/20 text-espresso'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <span
-                            className={`w-2 h-2 rounded-full transition-colors ${
-                              isAnySubActive
+                            className={`w-2 h-2 rounded-full transition-colors ${isAnySubActive
                                 ? 'bg-brand-orange ring-4 ring-brand-orange/20'
                                 : isExpanded
-                                ? 'bg-brand-orange'
-                                : 'bg-brand-peach'
-                            }`}
+                                  ? 'bg-brand-orange'
+                                  : 'bg-brand-peach'
+                              }`}
                           />
                           <span
-                            className={`font-heading font-bold text-sm sm:text-base ${
-                              isAnySubActive ? 'text-brand-orange' : 'text-espresso'
-                            }`}
+                            className={`font-heading font-bold text-sm sm:text-base ${isAnySubActive ? 'text-brand-orange' : 'text-espresso'
+                              }`}
                           >
                             {category.name}
                           </span>
@@ -701,9 +697,8 @@ export const Navbar: React.FC = () => {
                           )}
                         </div>
                         <ChevronDown
-                          className={`w-4 h-4 text-terracotta transition-transform duration-200 shrink-0 ${
-                            isExpanded ? 'rotate-180 text-brand-orange' : ''
-                          }`}
+                          className={`w-4 h-4 text-terracotta transition-transform duration-200 shrink-0 ${isExpanded ? 'rotate-180 text-brand-orange' : ''
+                            }`}
                         />
                       </button>
 
@@ -728,11 +723,10 @@ export const Navbar: React.FC = () => {
                                     onMouseEnter={() => preloadRoute(item.path)}
                                     onTouchStart={() => preloadRoute(item.path)}
                                     onClick={closeMobileMenu}
-                                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm transition-all group ${
-                                      isActive
+                                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm transition-all group ${isActive
                                         ? 'bg-brand-orange-light text-brand-orange font-bold shadow-warm-2xs'
                                         : 'text-terracotta font-medium hover:text-brand-orange hover:bg-brand-orange-light/30'
-                                    }`}
+                                      }`}
                                   >
                                     <span className="leading-snug">{item.name}</span>
                                     {isActive ? (
