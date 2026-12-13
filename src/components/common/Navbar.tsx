@@ -217,7 +217,7 @@ export const Navbar: React.FC = () => {
       >
         {/* LEFT: Brand Logo - Astrav */}
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
             <AstravLogo className="w-full h-full select-none" />
           </div>
           <div className="flex flex-col">
