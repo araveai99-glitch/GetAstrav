@@ -1,6 +1,6 @@
 import React from 'react';
 import { RouteLoadingBar } from './RouteLoadingBar';
-import { Layers } from 'lucide-react';
+import { AstravLogo } from './AstravLogo';
 
 /**
  * RouteTransitionFallback
@@ -21,10 +21,10 @@ export const RouteTransitionFallback: React.FC = () => {
         className="w-full flex-1 min-h-[calc(100vh-70px)] sm:min-h-[calc(100vh-80px)] flex flex-col items-center justify-center bg-[#faf6f0] px-4 py-20 pointer-events-none select-none"
       >
         <div className="max-w-md w-full flex flex-col items-center text-center space-y-6 animate-pulse">
-          {/* Astrav Logo Icon with glowing ring */}
+          {/* Astrav logo with glowing ring */}
           <div className="w-16 h-16 rounded-2xl bg-brand-orange text-white p-0.5 shadow-warm-md flex items-center justify-center">
             <div className="w-full h-full bg-brand-orange rounded-[14px] flex items-center justify-center">
-              <Layers className="w-8 h-8 text-white" />
+              <AstravLogo className="w-full h-full" />
             </div>
           </div>
 

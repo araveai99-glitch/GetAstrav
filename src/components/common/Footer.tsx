@@ -5,6 +5,7 @@ import { ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
 import { CompanyAddress, CompanyStructuredData } from './CompanyAddress';
+import { AstravLogo } from './AstravLogo';
 
 export const Footer: React.FC = () => {
   return (
@@ -21,18 +22,9 @@ export const Footer: React.FC = () => {
         >
           <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <picture className="w-10 h-10 shrink-0 flex items-center justify-center">
-                <source srcSet="/assets/astrav-logo.webp" type="image/webp" />
-                <img
-                  src="/assets/astrav-logo.png"
-                  alt="Astrav Logo"
-                  width={40}
-                  height={40}
-                  className="w-full h-full object-contain select-none"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </picture>
+              <div className="w-10 h-10 shrink-0 flex items-center justify-center">
+                <AstravLogo className="w-full h-full select-none" />
+              </div>
               <span className="font-extrabold text-2xl text-espresso tracking-tight">Astrav</span>
             </div>
             <p className="text-base sm:text-lg text-terracotta leading-relaxed max-w-xl font-normal text-left sm:text-justify">

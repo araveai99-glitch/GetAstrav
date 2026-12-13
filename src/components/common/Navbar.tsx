@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
+import { AstravLogo } from './AstravLogo';
 
 interface NavItem {
   name: string;
@@ -216,17 +217,9 @@ export const Navbar: React.FC = () => {
       >
         {/* LEFT: Brand Logo - Astrav */}
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <picture className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
-            <source srcSet="/assets/astrav-logo.webp" type="image/webp" />
-            <img
-              src="/assets/astrav-logo.png"
-              alt="Astrav Logo"
-              width={40}
-              height={40}
-              className="w-full h-full object-contain select-none"
-              decoding="async"
-            />
-          </picture>
+          <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
+            <AstravLogo className="w-full h-full select-none" />
+          </div>
           <div className="flex flex-col">
             <span className="font-heading font-extrabold text-[15px] sm:text-xl tracking-tight text-espresso leading-none group-hover:text-brand-orange transition-colors">
               Astrav

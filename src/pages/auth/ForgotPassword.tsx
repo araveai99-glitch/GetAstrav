@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Layers, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { AstravLogo } from '../../components/common/AstravLogo';
 
 export const ForgotPassword: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -12,7 +13,7 @@ export const ForgotPassword: React.FC = () => {
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-orange to-brand-yellow p-0.5 mx-auto flex items-center justify-center">
             <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
-              <Layers className="w-6 h-6 text-brand-orange" />
+              <AstravLogo className="w-full h-full" />
             </div>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-espresso">Reset Password</h2>
