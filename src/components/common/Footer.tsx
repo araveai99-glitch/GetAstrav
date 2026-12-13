@@ -4,10 +4,12 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
+import { CompanyAddress, CompanyStructuredData } from './CompanyAddress';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-white border-t border-brand-peach/80 pt-12 sm:pt-14 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-10 xl:px-12">
+      <CompanyStructuredData />
       <div className="max-w-[1600px] mx-auto space-y-12">
         {/* TOP BRAND STATEMENT & POSITIONING */}
         <motion.div
@@ -36,6 +38,10 @@ export const Footer: React.FC = () => {
             <p className="text-base sm:text-lg text-terracotta leading-relaxed max-w-xl font-normal text-left sm:text-justify">
               The goal-driven operating system with automated progress rollups, AI planning, and enterprise governance.
             </p>
+            <div className="space-y-1">
+              <h4 className="text-sm font-bold text-espresso">Office</h4>
+              <CompanyAddress className="text-sm sm:text-base text-terracotta leading-relaxed not-italic" />
+            </div>
           </div>
 
           <div className="lg:col-span-6 flex flex-wrap lg:justify-end items-center gap-3 pt-2">

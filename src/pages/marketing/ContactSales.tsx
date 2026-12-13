@@ -21,6 +21,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { IllustratedCardBadge } from '../../components/common/IllustratedCardBadge';
+import { CompanyAddress } from '../../components/common/CompanyAddress';
 
 interface FormData {
   fullName: string;
@@ -522,6 +523,10 @@ export const ContactSales: React.FC = () => {
                   <Clock className="w-3.5 h-3.5" /> &lt; 2 business hours
                 </span>
               </motion.div>
+              <div className="p-3 rounded-xl bg-surface-tier1/60 border border-brand-peach/40">
+                <h5 className="text-terracotta font-medium mb-1">Office</h5>
+                <CompanyAddress className="text-xs sm:text-sm text-terracotta leading-relaxed not-italic" />
+              </div>
             </div>
           </div>
         </motion.div>
