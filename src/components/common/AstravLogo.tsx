@@ -10,7 +10,7 @@ export const AstravLogo: React.FC<AstravLogoProps> = ({
   alt = 'Astrav Logo',
 }) => (
   <img
-    src="/assets/astrav-logo-new.png"
+    src="/assets/astrav-logo-transparent.png"
     alt={alt}
     width={768}
     height={768}

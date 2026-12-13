@@ -224,9 +224,6 @@ export const Navbar: React.FC = () => {
             <span className="font-heading font-extrabold text-[15px] sm:text-xl tracking-tight text-espresso leading-none group-hover:text-brand-orange transition-colors">
               Astrav
             </span>
-            <span className="text-xs font-heading font-extrabold tracking-[0.16em] sm:tracking-[0.2em] text-brand-orange uppercase mt-0.5">
-              COMMAND CENTER
-            </span>
           </div>
         </Link>
 

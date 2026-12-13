@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Megaphone, CheckCircle2 } from 'lucide-react';
 import { openDemoModal } from './DemoModal';
-import { AstravLogo } from './AstravLogo';
 
 interface CTASectionProps {
   className?: string;
@@ -130,7 +129,14 @@ export const CTASection: React.FC<CTASectionProps> = ({
                 className="group relative w-36 h-36 rounded-3xl bg-gradient-to-tr from-[#f15e1c] via-[#fab60a] to-[#ffec69] p-1 shadow-warm-xl flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-orange/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange/50 focus-visible:ring-offset-4 focus-visible:ring-offset-[#fff7f0] active:scale-95"
               >
                 <div className="w-full h-full rounded-[22px] bg-gradient-to-tr from-[#f15e1c] to-[#fab60a] flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:scale-[1.02]">
-                  <AstravLogo className="w-16 h-16 drop-shadow-md transition-transform duration-300 group-hover:scale-110" />
+                  <img
+                    src="/assets/astrav-logo-hero.png"
+                    alt="Astrav logo"
+                    width={566}
+                    height={472}
+                    className="w-[80%] h-auto object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
+                    decoding="async"
+                  />
                 </div>
 
                 {/* Floating Megaphone Badge (Bottom-Left) */}

@@ -91,6 +91,9 @@ const NOTIFICATIONS: NotificationHotspot[] = [
   },
 ];
 
+const getDepartmentBarColor = (dept: (typeof DEPARTMENTS)[number]) =>
+  dept.id === 'marketing' ? 'bg-[#f15e1c]' : dept.barColor;
+
 export const ArchitectureOfExecutionHero: React.FC = () => {
   const navigate = useNavigate();
   const [hoveredDeptId, setHoveredDeptId] = useState<string | null>(null);
@@ -247,6 +250,7 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
           {DEPARTMENTS.map((dept, index) => {
             const isHovered = hoveredDeptId === dept.id;
             const isActive = isHovered;
+            const progressBarColor = getDepartmentBarColor(dept);
 
             return (
               <motion.div
@@ -290,37 +294,16 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
                   <ChevronRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#f15e1c] group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
 
-                {/* Bottom Row: Percentage + Progress Bar + Sparkline */}
-                <div className="flex items-end justify-between w-full mt-0.5">
-                  <div className="min-w-0 flex-1 mr-2">
-                    <span className="font-heading font-extrabold text-[#271812] text-xs xl:text-sm 2xl:text-base leading-none block mb-0.5 xl:mb-1">
-                      {dept.progress}
-                    </span>
-                    <div className="w-full h-1 xl:h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <motion.div
-                        className={`h-full ${dept.barColor} rounded-full origin-left`}
-                        style={{ width: dept.progress }}
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.75,
-                          delay: 0.2 + index * 0.07,
-                          ease: 'easeOut',
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className="w-7 xl:w-9 h-3.5 xl:h-4 shrink-0 flex items-center justify-end">
-                    <svg viewBox="0 0 36 16" className="w-full h-full overflow-visible" fill="none">
-                      <path
-                        d={dept.sparklinePath}
-                        stroke={dept.sparklineColor}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                {/* Bottom Row: Percentage + Progress Bar */}
+                <div className="w-full mt-0.5">
+                  <span className="font-heading font-extrabold text-[#271812] text-xs xl:text-sm 2xl:text-base leading-none block mb-0.5 xl:mb-1">
+                    {dept.progress}
+                  </span>
+                  <div className="w-full h-1 xl:h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full ${progressBarColor} rounded-full`}
+                      style={{ width: dept.progress }}
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -368,14 +351,10 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
             </div>
 
             {/* Full width Progress Bar */}
-            <div className="w-full h-1.5 xl:h-2 bg-gray-100 rounded-full overflow-hidden mt-0.5">
-              <motion.div
-                className="h-full bg-gradient-to-r from-[#2e936f] to-[#34d399] rounded-full origin-left"
+            <div className="w-full h-1 xl:h-1.5 bg-gray-100 rounded-full overflow-hidden mt-0.5">
+              <div
+                className="h-full bg-[#2e936f] rounded-full"
                 style={{ width: '72%' }}
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: 0.45, ease: 'easeOut' }}
               />
             </div>
           </motion.div>
@@ -707,6 +686,8 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
           {/* Row 1: Product, Engineering, Marketing */}
           {/* Row 2: Sales, HR, Finance */}
           {DEPARTMENTS.map((dept, index) => {
+            const progressBarColor = getDepartmentBarColor(dept);
+
             return (
               <motion.div
                 key={dept.id}
@@ -740,37 +721,16 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Bottom Section: Percentage + Progress Bar + Sparkline */}
+                {/* Bottom Section: Percentage + Progress Bar */}
                 <div className="w-full space-y-0.5 min-[375px]:space-y-1">
                   <span className="font-heading font-extrabold text-[#271812] text-[9.5px] min-[360px]:text-[10px] min-[375px]:text-[10.5px] sm:text-sm leading-none block">
                     {dept.progress}
                   </span>
-                  <div className="flex items-center justify-between gap-1 w-full">
-                    <div className="flex-1 h-1 min-[375px]:h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <motion.div
-                        className={`h-full ${dept.barColor} rounded-full origin-left`}
-                        style={{ width: dept.progress }}
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.75,
-                          delay: 0.15 + index * 0.05,
-                          ease: 'easeOut',
-                        }}
-                      />
-                    </div>
-                    <div className="w-3 min-[360px]:w-3.5 min-[375px]:w-4 sm:w-6 h-2 min-[375px]:h-2.5 sm:h-3 shrink-0 flex items-center justify-end">
-                      <svg viewBox="0 0 36 16" className="w-full h-full overflow-visible" fill="none">
-                        <path
-                          d={dept.sparklinePath}
-                          stroke={dept.sparklineColor}
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
+                  <div className="w-full h-1 min-[375px]:h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full ${progressBarColor} rounded-full`}
+                      style={{ width: dept.progress }}
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -816,13 +776,9 @@ export const ArchitectureOfExecutionHero: React.FC = () => {
             </div>
 
             <div className="w-full h-1 min-[375px]:h-1.5 bg-gray-100 rounded-full overflow-hidden mt-0.5">
-              <motion.div
-                className="h-full bg-gradient-to-r from-[#2e936f] to-[#34d399] rounded-full origin-left"
+              <div
+                className="h-full bg-[#2e936f] rounded-full"
                 style={{ width: '72%' }}
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: 0.45, ease: 'easeOut' }}
               />
             </div>
           </motion.div>
