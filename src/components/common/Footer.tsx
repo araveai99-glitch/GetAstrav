@@ -34,61 +34,6 @@ export const Footer: React.FC = () => {
               <h4 className="text-sm font-bold text-espresso">Office</h4>
               <CompanyAddress className="text-sm sm:text-base text-terracotta leading-relaxed not-italic" />
             </div>
-            <div className="space-y-3">
-              <h4 className="text-sm font-bold text-espresso">Follow Astrav</h4>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href="https://www.youtube.com/@Get_Astrav"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Astrav on YouTube"
-                  title="YouTube"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0ef] hover:text-[#ff0000] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-                >
-                  <Youtube className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.instagram.com/astrav_ai_/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Astrav on Instagram"
-                  title="Instagram"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0f5] hover:text-[#d94683] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-                >
-                  <Instagram className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://x.com/astrav_ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Astrav on X"
-                  title="X"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#f1efed] hover:text-[#14171a] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-                >
-                  <svg viewBox="0 0 24 24" className="w-[17px] h-[17px] fill-current" aria-hidden="true">
-                    <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.15-6.64 7.15H.47l8.59-9.78L0 1.15h7.59l5.24 6.93zm-1.29 19.67h2.04L6.49 3.07H4.3z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.facebook.com/profile.php?id=61597694366235"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Astrav on Facebook"
-                  title="Facebook"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#eff5ff] hover:text-[#1877f2] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-                >
-                  <Facebook className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-                <span
-                  role="img"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta"
-                >
-                  <Linkedin className="w-[18px] h-[18px]" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-6 flex flex-wrap lg:justify-end items-center gap-3 pt-2">
@@ -191,47 +136,93 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* ARAV INNOVATIONS FOOTER BRAND ATTRIBUTION */}
-          <div className="pt-6 border-t border-brand-peach/40 flex items-center justify-start">
-            <a
-              href="https://aravinnovations.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-start gap-4 sm:gap-6 hover:opacity-95 transition-opacity group"
-              title="Arav Innovations - Elevating Brands, One Click at a Time"
-            >
-              <picture>
-                <source
-                  type="image/webp"
-                  srcSet="/assets/arav-logo-sm.webp 58w, /assets/arav-logo.webp 160w"
-                  sizes="58px"
-                />
-                <img
-                  src="/assets/arav-logo-sm.webp"
-                  alt="Arav Innovations Ribbon Logo"
-                  width={58}
-                  height={60}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-12 sm:h-14 md:h-14 lg:h-[58px] w-auto object-contain drop-shadow-sm shrink-0 group-hover:scale-105 transition-transform"
-                />
-              </picture>
-              <picture>
-                <source
-                  type="image/webp"
-                  srcSet="/assets/powered-by-arav-sm.webp 203w, /assets/powered-by-arav.webp 380w"
-                  sizes="(max-width: 640px) 160px, 203px"
-                />
-                <img
-                  src="/assets/powered-by-arav-sm.webp"
-                  alt="Powered by Arav Innovations - Elevating Brands, One Click at a Time"
-                  width={203}
-                  height={68}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-14 sm:h-16 md:h-16 lg:h-[68px] w-auto object-contain drop-shadow-sm shrink-0 group-hover:scale-[1.02] transition-transform"
-                />
-              </picture>
-            </a>
+          <div className="pt-6 border-t border-brand-peach/40 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-y-4">
+            <div className="flex items-center justify-start gap-4 sm:gap-6 shrink-0 lg:justify-self-start">
+              <div className="w-14 h-14 xs:w-20 xs:h-20 shrink-0 flex items-center justify-center">
+                <AstravLogo className="w-full h-full select-none" />
+              </div>
+              <a
+                href="https://aravinnovations.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-start hover:opacity-95 transition-opacity group"
+                title="Arav Innovations - Elevating Brands, One Click at a Time"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/assets/powered-by-arav-sm.webp 203w, /assets/powered-by-arav.webp 380w"
+                    sizes="(max-width: 640px) 160px, 203px"
+                  />
+                  <img
+                    src="/assets/powered-by-arav-sm.webp"
+                    alt="Powered by Arav Innovations - Elevating Brands, One Click at a Time"
+                    width={203}
+                    height={68}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-10 xs:h-14 sm:h-16 md:h-16 lg:h-[68px] w-auto object-contain drop-shadow-sm shrink-0 group-hover:scale-[1.02] transition-transform"
+                  />
+                </picture>
+              </a>
+            </div>
+            <div role="group" aria-label="Follow Astrav" className="w-fit max-w-full flex flex-col items-center gap-2 justify-self-center">
+              <h4 className="text-sm font-bold text-espresso text-center">Follow Astrav</h4>
+              <div className="flex flex-wrap items-center justify-center gap-1 xs:gap-3">
+                <a
+                  href="https://www.youtube.com/@Get_Astrav"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on YouTube"
+                  title="YouTube"
+                  className="w-9 h-9 xs:w-12 xs:h-12 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-[#ff0000] transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0ef] hover:text-[#cc0000] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Youtube className="w-4 h-4 xs:w-5 xs:h-5" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.instagram.com/astrav_ai_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on Instagram"
+                  title="Instagram"
+                  className="w-9 h-9 xs:w-12 xs:h-12 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-[#e4405f] transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0f5] hover:text-[#c13584] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Instagram className="w-4 h-4 xs:w-5 xs:h-5" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://x.com/astrav_ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on X"
+                  title="X"
+                  className="w-9 h-9 xs:w-12 xs:h-12 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-[#14171a] transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#f1efed] hover:text-[#000000] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 xs:w-[18px] xs:h-[18px] fill-current" aria-hidden="true">
+                    <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.15-6.64 7.15H.47l8.59-9.78L0 1.15h7.59l5.24 6.93zm-1.29 19.67h2.04L6.49 3.07H4.3z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61597694366235"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on Facebook"
+                  title="Facebook"
+                  className="w-9 h-9 xs:w-12 xs:h-12 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-[#1877f2] transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#eff5ff] hover:text-[#0c63e4] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Facebook className="w-4 h-4 xs:w-5 xs:h-5" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/astrav-ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on LinkedIn"
+                  title="LinkedIn"
+                  className="w-9 h-9 xs:w-12 xs:h-12 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-[#0a66c2] transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#eff5ff] hover:text-[#004182] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Linkedin className="w-4 h-4 xs:w-5 xs:h-5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
