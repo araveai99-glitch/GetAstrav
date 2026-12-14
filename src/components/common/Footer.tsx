@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { openDemoModal } from './DemoModal';
 import { preloadRoute } from '../../lib/routePreloader';
 import { CompanyAddress, CompanyStructuredData } from './CompanyAddress';
@@ -33,6 +33,61 @@ export const Footer: React.FC = () => {
             <div className="space-y-1">
               <h4 className="text-sm font-bold text-espresso">Office</h4>
               <CompanyAddress className="text-sm sm:text-base text-terracotta leading-relaxed not-italic" />
+            </div>
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold text-espresso">Follow Astrav</h4>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="https://www.youtube.com/@Get_Astrav"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on YouTube"
+                  title="YouTube"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0ef] hover:text-[#ff0000] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Youtube className="w-[18px] h-[18px]" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.instagram.com/astrav_ai_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on Instagram"
+                  title="Instagram"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#fff0f5] hover:text-[#d94683] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Instagram className="w-[18px] h-[18px]" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://x.com/astrav_ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on X"
+                  title="X"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#f1efed] hover:text-[#14171a] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <svg viewBox="0 0 24 24" className="w-[17px] h-[17px] fill-current" aria-hidden="true">
+                    <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.15-6.64 7.15H.47l8.59-9.78L0 1.15h7.59l5.24 6.93zm-1.29 19.67h2.04L6.49 3.07H4.3z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61597694366235"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Astrav on Facebook"
+                  title="Facebook"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:bg-[#eff5ff] hover:text-[#1877f2] hover:shadow-warm-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                >
+                  <Facebook className="w-[18px] h-[18px]" aria-hidden="true" />
+                </a>
+                <span
+                  role="img"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#faf6f0] text-terracotta"
+                >
+                  <Linkedin className="w-[18px] h-[18px]" aria-hidden="true" />
+                </span>
+              </div>
             </div>
           </div>
 
