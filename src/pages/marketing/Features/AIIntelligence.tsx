@@ -46,31 +46,25 @@ export const AIIntelligence: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
-          className="w-full lg:w-[58%] flex items-center justify-center lg:justify-end"
+          className="relative w-full lg:w-[58%] lg:mt-8 flex items-center justify-center lg:justify-end"
         >
-          <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] rounded-2xl sm:rounded-3xl lg:rounded-none overflow-hidden lg:overflow-visible">
-            {/* Desktop and Tablet: landscape meeting room visual with natural feathering */}
+          <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] overflow-hidden lg:overflow-visible">
             <source
-              media="(min-width: 640px)"
-              srcSet="/assets/astrav_ai_goal_decomposition_desktop_768.webp 768w, /assets/astrav_ai_goal_decomposition_desktop_960.webp 960w, /assets/astrav_ai_goal_decomposition_desktop_1280.webp 1280w, /assets/astrav_ai_goal_decomposition_desktop.webp 1920w"
-              sizes="(min-width: 1536px) min(1040px, calc(58vw - 100px)), (min-width: 1024px) min(960px, calc(58vw - 100px)), min(620px, calc(100vw - 3rem))"
-              type="image/webp"
-            />
-            {/* Mobile: dedicated high-clarity retina mobile visual with rounded corners */}
-            <source
-              srcSet="/assets/astrav_ai_goal_decomposition_mobile_480.webp 480w, /assets/astrav_ai_goal_decomposition_mobile_768.webp 768w, /assets/astrav_ai_goal_decomposition_mobile.webp 1200w"
-              sizes="(min-width: 480px) calc(100vw - 3rem), calc(100vw - 2rem)"
+              srcSet="/assets/astrav_ai_goal_decomposition_hero.webp 1365w"
+              sizes="(min-width: 1536px) min(1040px, calc(58vw - 100px)), (min-width: 1024px) min(960px, calc(58vw - 100px)), (min-width: 640px) min(620px, calc(100vw - 3rem)), min(540px, calc(100vw - 2rem))"
               type="image/webp"
             />
             <img
-              src="/assets/astrav_ai_goal_decomposition_desktop.png"
+              src="/assets/astrav_ai_goal_decomposition_hero.png"
+              srcSet="/assets/astrav_ai_goal_decomposition_hero.png 1365w"
+              sizes="(min-width: 1536px) min(1040px, calc(58vw - 100px)), (min-width: 1024px) min(960px, calc(58vw - 100px)), (min-width: 640px) min(620px, calc(100vw - 3rem)), min(540px, calc(100vw - 2rem))"
               alt="Astrav AI Goal Decomposition - Turn a big goal into a clear, executable plan with AI in modern team collaboration"
-              width={1920}
-              height={1281}
+              width={1365}
+              height={768}
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="w-full h-auto object-contain select-none"
+              className="w-full h-auto object-contain select-none [mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_8%,black_92%,transparent_100%),radial-gradient(ellipse_78%_72%_at_50%_50%,black_64%,rgba(0,0,0,0.78)_78%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_8%,black_92%,transparent_100%),radial-gradient(ellipse_78%_72%_at_50%_50%,black_64%,rgba(0,0,0,0.78)_78%,transparent_100%)] [-webkit-mask-composite:source-in]"
             />
           </picture>
         </motion.div>
