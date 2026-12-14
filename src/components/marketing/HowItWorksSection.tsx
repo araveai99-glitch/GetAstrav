@@ -249,7 +249,7 @@ export const HowItWorksSection: React.FC = () => {
                         </div>
                         <div className="w-full h-1.5 rounded-full bg-brand-peach/30 my-1.5 overflow-hidden">
                           <motion.div
-                            className={`h-full rounded-full origin-left ${dept.color}`}
+                            className={`h-full rounded-full origin-left max-sm:!scale-x-100 ${dept.color}`}
                             style={{ width: dept.width }}
                             initial={{ scaleX: 0 }}
                             whileInView={{ scaleX: 1 }}

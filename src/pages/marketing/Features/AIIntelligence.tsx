@@ -52,14 +52,14 @@ export const AIIntelligence: React.FC = () => {
             {/* Desktop and Tablet: landscape meeting room visual with natural feathering */}
             <source
               media="(min-width: 640px)"
-              srcSet="/assets/astrav_ai_goal_decomposition_desktop.webp"
-              sizes="(min-width: 1536px) 1040px, (min-width: 1024px) 58vw, 620px"
+              srcSet="/assets/astrav_ai_goal_decomposition_desktop_768.webp 768w, /assets/astrav_ai_goal_decomposition_desktop_960.webp 960w, /assets/astrav_ai_goal_decomposition_desktop_1280.webp 1280w, /assets/astrav_ai_goal_decomposition_desktop.webp 1920w"
+              sizes="(min-width: 1536px) min(1040px, calc(58vw - 100px)), (min-width: 1024px) min(960px, calc(58vw - 100px)), min(620px, calc(100vw - 3rem))"
               type="image/webp"
             />
             {/* Mobile: dedicated high-clarity retina mobile visual with rounded corners */}
             <source
-              srcSet="/assets/astrav_ai_goal_decomposition_mobile.webp"
-              sizes="100vw"
+              srcSet="/assets/astrav_ai_goal_decomposition_mobile_480.webp 480w, /assets/astrav_ai_goal_decomposition_mobile_768.webp 768w, /assets/astrav_ai_goal_decomposition_mobile.webp 1200w"
+              sizes="(min-width: 480px) calc(100vw - 3rem), calc(100vw - 2rem)"
               type="image/webp"
             />
             <img
