@@ -215,15 +215,10 @@ export const Navbar: React.FC = () => {
         ref={dropdownRef}
         className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-full flex items-center justify-between gap-2 sm:gap-6"
       >
-        {/* LEFT: Brand Logo - Astrav */}
-        <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
+        {/* LEFT: Brand Logo */}
+        <Link to="/" className="flex items-center group shrink-0">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
             <AstravLogo className="w-full h-full select-none" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-heading font-extrabold text-[15px] sm:text-xl tracking-tight text-espresso leading-none group-hover:text-brand-orange transition-colors">
-              Astrav
-            </span>
           </div>
         </Link>
 
@@ -616,128 +611,132 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden bg-[#faf6f0] border-b border-brand-peach shadow-warm-xl max-h-[calc(100vh-70px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain"
+            className="lg:hidden bg-[#faf6f0] border-b border-brand-peach shadow-warm-xl h-[calc(100dvh-70px)] sm:h-[calc(100dvh-80px)] flex flex-col overflow-hidden"
           >
-            <div className="p-4 sm:p-5 pb-8 space-y-3 max-w-lg mx-auto">
-              {/* Home Overview Link */}
-              <Link
-                to="/"
-                onMouseEnter={() => preloadRoute('/')}
-                onTouchStart={() => preloadRoute('/')}
-                onClick={closeMobileMenu}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-heading font-bold transition-all ${location.pathname === '/'
-                  ? 'bg-brand-orange-light text-brand-orange shadow-warm-2xs'
-                  : 'bg-white border border-brand-peach/80 text-espresso hover:text-brand-orange hover:border-brand-orange/40'
-                  }`}
-              >
-                <span>Home Overview</span>
-                <ArrowRight className="w-4 h-4 opacity-70" />
-              </Link>
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+              <div className="p-4 sm:p-5 space-y-3 max-w-lg mx-auto">
+                {/* Home Overview Link */}
+                <Link
+                  to="/"
+                  onMouseEnter={() => preloadRoute('/')}
+                  onTouchStart={() => preloadRoute('/')}
+                  onClick={closeMobileMenu}
+                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-heading font-bold transition-all ${location.pathname === '/'
+                    ? 'bg-brand-orange-light text-brand-orange shadow-warm-2xs'
+                    : 'bg-white border border-brand-peach/80 text-espresso hover:text-brand-orange hover:border-brand-orange/40'
+                    }`}
+                >
+                  <span>Home Overview</span>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
+                </Link>
 
-              {/* Direct Main Navigation Categories */}
-              <div className="space-y-2.5">
-                {mobileNavCategories.map(category => {
-                  const isExpanded = !!expandedCategories[category.id];
-                  const isAnySubActive = category.items.some(it => location.pathname === it.path);
+                {/* Direct Main Navigation Categories */}
+                <div className="space-y-2.5">
+                  {mobileNavCategories.map(category => {
+                    const isExpanded = !!expandedCategories[category.id];
+                    const isAnySubActive = category.items.some(it => location.pathname === it.path);
 
-                  return (
-                    <div
-                      key={category.id}
-                      className={`rounded-xl border transition-all overflow-hidden bg-white shadow-warm-2xs ${isAnySubActive
+                    return (
+                      <div
+                        key={category.id}
+                        className={`rounded-xl border transition-all overflow-hidden bg-white shadow-warm-2xs ${isAnySubActive
                           ? 'border-brand-orange/50 ring-1 ring-brand-orange/20'
                           : isExpanded
                             ? 'border-brand-orange/30'
                             : 'border-brand-peach/80'
-                        }`}
-                    >
-                      {/* Category Header Button */}
-                      <button
-                        type="button"
-                        onClick={() => toggleCategory(category.id)}
-                        aria-expanded={isExpanded}
-                        aria-controls={`mobile-nav-${category.id}`}
-                        className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer select-none ${isExpanded
-                            ? 'bg-brand-orange-light/35 text-espresso'
-                            : 'hover:bg-brand-orange-light/20 text-espresso'
                           }`}
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span
-                            className={`w-2 h-2 rounded-full transition-colors ${isAnySubActive
+                        {/* Category Header Button */}
+                        <button
+                          type="button"
+                          onClick={() => toggleCategory(category.id)}
+                          aria-expanded={isExpanded}
+                          aria-controls={`mobile-nav-${category.id}`}
+                          className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer select-none ${isExpanded
+                            ? 'bg-brand-orange-light/35 text-espresso'
+                            : 'hover:bg-brand-orange-light/20 text-espresso'
+                            }`}
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span
+                              className={`w-2 h-2 rounded-full transition-colors ${isAnySubActive
                                 ? 'bg-brand-orange ring-4 ring-brand-orange/20'
                                 : isExpanded
                                   ? 'bg-brand-orange'
                                   : 'bg-brand-peach'
+                                }`}
+                            />
+                            <span
+                              className={`font-heading font-bold text-sm sm:text-base ${isAnySubActive ? 'text-brand-orange' : 'text-espresso'
+                                }`}
+                            >
+                              {category.name}
+                            </span>
+                            {isAnySubActive && (
+                              <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-brand-orange bg-brand-orange-light px-2 py-0.5 rounded-full border border-brand-orange/20">
+                                Active
+                              </span>
+                            )}
+                          </div>
+                          <ChevronDown
+                            className={`w-4 h-4 text-terracotta transition-transform duration-200 shrink-0 ${isExpanded ? 'rotate-180 text-brand-orange' : ''
                               }`}
                           />
-                          <span
-                            className={`font-heading font-bold text-sm sm:text-base ${isAnySubActive ? 'text-brand-orange' : 'text-espresso'
-                              }`}
-                          >
-                            {category.name}
-                          </span>
-                          {isAnySubActive && (
-                            <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-brand-orange bg-brand-orange-light px-2 py-0.5 rounded-full border border-brand-orange/20">
-                              Active
-                            </span>
-                          )}
-                        </div>
-                        <ChevronDown
-                          className={`w-4 h-4 text-terracotta transition-transform duration-200 shrink-0 ${isExpanded ? 'rotate-180 text-brand-orange' : ''
-                            }`}
-                        />
-                      </button>
+                        </button>
 
-                      {/* Inline Submenu */}
-                      <AnimatePresence initial={false}>
-                        {isExpanded && (
-                          <motion.div
-                            id={`mobile-nav-${category.id}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: 'easeInOut' }}
-                            className="overflow-hidden border-t border-brand-peach/50 bg-[#faf6f0]/50"
-                          >
-                            <div className="py-2 px-3 space-y-1 ml-3.5 my-2 border-l-2 border-brand-orange/30 pl-3">
-                              {category.items.map(item => {
-                                const isActive = location.pathname === item.path;
-                                return (
-                                  <Link
-                                    key={item.path}
-                                    to={item.path}
-                                    onMouseEnter={() => preloadRoute(item.path)}
-                                    onTouchStart={() => preloadRoute(item.path)}
-                                    onClick={closeMobileMenu}
-                                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm transition-all group ${isActive
+                        {/* Inline Submenu */}
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              id={`mobile-nav-${category.id}`}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2, ease: 'easeInOut' }}
+                              className="overflow-hidden border-t border-brand-peach/50 bg-[#faf6f0]/50"
+                            >
+                              <div className="py-2 px-3 space-y-1 ml-3.5 my-2 border-l-2 border-brand-orange/30 pl-3">
+                                {category.items.map(item => {
+                                  const isActive = location.pathname === item.path;
+                                  return (
+                                    <Link
+                                      key={item.path}
+                                      to={item.path}
+                                      onMouseEnter={() => preloadRoute(item.path)}
+                                      onTouchStart={() => preloadRoute(item.path)}
+                                      onClick={closeMobileMenu}
+                                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm transition-all group ${isActive
                                         ? 'bg-brand-orange-light text-brand-orange font-bold shadow-warm-2xs'
                                         : 'text-terracotta font-medium hover:text-brand-orange hover:bg-brand-orange-light/30'
-                                      }`}
-                                  >
-                                    <span className="leading-snug">{item.name}</span>
-                                    {isActive ? (
-                                      <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 ml-2" />
-                                    ) : (
-                                      <ArrowRight className="w-3.5 h-3.5 text-terracotta/40 group-hover:text-brand-orange group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
-                                    )}
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
+                                        }`}
+                                    >
+                                      <span className="leading-snug">{item.name}</span>
+                                      {isActive ? (
+                                        <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 ml-2" />
+                                      ) : (
+                                        <ArrowRight className="w-3.5 h-3.5 text-terracotta/40 group-hover:text-brand-orange group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                                      )}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
+            </div>
 
-              {/* Bottom Actions: Sign In & Book a Demo */}
-              <div className="pt-2 border-t border-brand-peach/60 space-y-2">
+            {/* Bottom Actions: Sign In & Book a Demo */}
+            <div className="shrink-0 border-t border-brand-peach/60 bg-[#faf6f0] px-4 pt-3 pb-4 sm:px-5 sm:pb-5">
+              <div className="max-w-lg mx-auto space-y-2">
                 <Link
                   to="/login"
                   onMouseEnter={() => preloadRoute('/login')}
