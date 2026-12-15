@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
 
           {/* ARAV INNOVATIONS FOOTER BRAND ATTRIBUTION */}
           <div className="pt-6 border-t border-brand-peach/40 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-y-4">
-            <div className="flex items-center justify-start gap-3 sm:gap-4 shrink-0 lg:justify-self-start">
+            <div className="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 shrink-0 lg:justify-self-start">
               <a
                 href="https://getastrav.com/"
                 aria-label="Astrav homepage"
