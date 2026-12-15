@@ -216,11 +216,15 @@ export const Navbar: React.FC = () => {
         className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-full flex items-center justify-between gap-2 sm:gap-6"
       >
         {/* LEFT: Brand Logo */}
-        <Link to="/" className="flex items-center group shrink-0">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center">
+        <a
+          href="https://getastrav.com/"
+          aria-label="Astrav homepage"
+          className="flex items-center group shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+        >
+          <div className="w-20 h-20 sm:w-28 sm:h-28 shrink-0 group-hover:scale-105 transition-transform flex items-center justify-center lg:translate-y-1">
             <AstravLogo className="w-full h-full select-none" />
           </div>
-        </Link>
+        </a>
 
         {/* CENTER: Desktop Enterprise Navigation */}
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2">

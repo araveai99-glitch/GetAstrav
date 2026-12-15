@@ -21,9 +21,9 @@ export const Footer: React.FC = () => {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-brand-peach/60 pb-12"
         >
           <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 shrink-0 flex items-center justify-center">
-                <AstravLogo className="w-full h-full select-none" />
+            <div className="flex items-center gap-2">
+              <div className="w-20 h-20 shrink-0 flex items-center justify-center">
+                <AstravLogo className="w-full h-full scale-110 select-none" />
               </div>
               <span className="font-extrabold text-2xl text-espresso tracking-tight">Astrav</span>
             </div>
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               The goal-driven operating system with automated progress rollups, AI planning, and enterprise governance.
             </p>
             <div className="space-y-1">
-              <h4 className="text-sm font-bold text-espresso">Office</h4>
+              <h4 className="text-base font-bold text-espresso">Office</h4>
               <CompanyAddress className="text-sm sm:text-base text-terracotta leading-relaxed not-italic" />
             </div>
           </div>
