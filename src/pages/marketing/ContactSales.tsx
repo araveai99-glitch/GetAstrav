@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Mail,
   User,
+  Phone,
   Building2,
   Users,
   MessageSquare,
@@ -22,10 +23,12 @@ import {
 } from 'lucide-react';
 import { IllustratedCardBadge } from '../../components/common/IllustratedCardBadge';
 import { CompanyAddress } from '../../components/common/CompanyAddress';
+import { submitEnquiry } from '../../services/api';
 
 interface FormData {
   fullName: string;
   email: string;
+  phone: string;
   companyName: string;
   teamSize: string;
   primaryFocus: string;
@@ -38,6 +41,7 @@ export const ContactSales: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
     email: '',
+    phone: '',
     companyName: '',
     teamSize: '11-50',
     primaryFocus: 'rollups',
@@ -47,6 +51,8 @@ export const ContactSales: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const submissionInFlight = useRef(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   useEffect(() => {
@@ -61,26 +67,46 @@ export const ContactSales: React.FC = () => {
     }
     if (!formData.email.trim()) {
       errs.email = 'Please enter your work email';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       errs.email = 'Please enter a valid email address';
+    }
+    const phoneDigits = formData.phone.replace(/\D/g, '');
+    if (!formData.phone.trim()) {
+      errs.phone = 'Please enter your phone number';
+    } else if (!/^[+()\d.\-\s]+$/.test(formData.phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      errs.phone = 'Please enter a valid phone number';
     }
     if (!formData.companyName.trim()) {
       errs.companyName = 'Please enter your company name';
+    }
+    if (!formData.notes.trim()) {
+      errs.notes = 'Please enter a message';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
     if (!validate()) return;
 
+    submissionInFlight.current = true;
+    setSubmitError('');
     setIsSubmitting(true);
-    // Simulate brief network submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await submitEnquiry(formData);
       setIsSubmitted(true);
-    }, 600);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'We could not send your enquiry right now. Please try again shortly.'
+      );
+    } finally {
+      submissionInFlight.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -228,11 +254,14 @@ export const ContactSales: React.FC = () => {
                   setFormData({
                     fullName: '',
                     email: '',
+                    phone: '',
                     companyName: '',
                     teamSize: '11-50',
                     primaryFocus: 'rollups',
                     notes: '',
                   });
+                  setErrors({});
+                  setSubmitError('');
                 }}
                 className="btn-brand-secondary px-6 py-2.5 text-sm font-heading font-bold rounded-xl mt-4 cursor-pointer"
               >
@@ -240,7 +269,7 @@ export const ContactSales: React.FC = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-5">
               <div className="pb-4 border-b border-brand-peach/40">
                 <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
                   Get in Touch
@@ -259,6 +288,8 @@ export const ContactSales: React.FC = () => {
                   <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-terracotta-muted pointer-events-none" />
                   <input
                     type="text"
+                    required
+                    maxLength={120}
                     value={formData.fullName}
                     onChange={(e) => {
                       setFormData({ ...formData, fullName: e.target.value });
@@ -284,6 +315,8 @@ export const ContactSales: React.FC = () => {
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-terracotta-muted pointer-events-none" />
                   <input
                     type="email"
+                    required
+                    maxLength={254}
                     value={formData.email}
                     onChange={(e) => {
                       setFormData({ ...formData, email: e.target.value });
@@ -300,6 +333,34 @@ export const ContactSales: React.FC = () => {
                 )}
               </div>
 
+              {/* Phone Number */}
+              <div>
+                <label className="block text-sm font-heading font-bold text-espresso mb-1.5">
+                  Phone Number *
+                </label>
+                <div className="relative">
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-terracotta-muted pointer-events-none" />
+                  <input
+                    type="tel"
+                    required
+                    maxLength={32}
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={(e) => {
+                      setFormData({ ...formData, phone: e.target.value });
+                      if (errors.phone) setErrors({ ...errors, phone: '' });
+                    }}
+                    placeholder="+1 555 123 4567"
+                    className={`w-full pl-10 pr-4 py-3 rounded-xl border text-base text-espresso bg-surface-tier1/50 placeholder:text-terracotta-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 transition-all ${
+                      errors.phone ? 'border-red-400 bg-red-50/20' : 'border-brand-peach/70 hover:border-brand-peach'
+                    }`}
+                  />
+                </div>
+                {errors.phone && (
+                  <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.phone}</p>
+                )}
+              </div>
+
               {/* Company Name & Team Size Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -310,6 +371,8 @@ export const ContactSales: React.FC = () => {
                     <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-terracotta-muted pointer-events-none" />
                     <input
                       type="text"
+                      required
+                      maxLength={160}
                       value={formData.companyName}
                       onChange={(e) => {
                         setFormData({ ...formData, companyName: e.target.value });
@@ -383,25 +446,38 @@ export const ContactSales: React.FC = () => {
               {/* What would you like to discuss? */}
               <div>
                 <label className="block text-sm font-heading font-bold text-espresso mb-1.5">
-                  What would you like to discuss? (Optional)
+                  What would you like to discuss? *
                 </label>
                 <div className="relative">
                   <textarea
                     rows={3}
+                    required
+                    maxLength={3000}
                     value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, notes: e.target.value });
+                      if (errors.notes) setErrors({ ...errors, notes: '' });
+                    }}
                     placeholder="Tell us about your current workflow, challenges, or pods..."
                     className="w-full px-4 py-3 rounded-xl border border-brand-peach/70 text-base text-espresso bg-surface-tier1/50 placeholder:text-terracotta-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 transition-all resize-none"
                   />
                 </div>
+                {errors.notes && (
+                  <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.notes}</p>
+                )}
               </div>
 
               {/* Submit Button */}
+              {submitError && (
+                <p role="alert" className="text-sm font-medium text-red-600">
+                  {submitError}
+                </p>
+              )}
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                className="w-full btn-brand-primary py-3.5 text-base font-heading font-bold rounded-xl shadow-md shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer select-none disabled:opacity-60"
+                className="w-full btn-brand-primary py-3.5 text-base font-heading font-bold rounded-xl shadow-md shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer select-none disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span>{isSubmitting ? 'Sending Request...' : 'Send Message to Sales'}</span>
                 <ArrowRight className="w-4 h-4" />

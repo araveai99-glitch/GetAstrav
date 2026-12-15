@@ -2,6 +2,40 @@ import { AIInsightResponse, AIProposalResponse } from '../types';
 
 const API_BASE = '/api';
 
+export interface EnquirySubmission {
+  fullName: string;
+  email: string;
+  phone: string;
+  companyName: string;
+  teamSize: string;
+  primaryFocus: string;
+  notes: string;
+}
+
+export async function submitEnquiry(enquiry: EnquirySubmission): Promise<void> {
+  const response = await fetch(`${API_BASE}/enquiries/send`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(enquiry),
+  });
+
+  const result: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const message =
+      result &&
+      typeof result === 'object' &&
+      'error' in result &&
+      typeof result.error === 'string'
+        ? result.error
+        : 'We could not send your enquiry right now. Please try again shortly.';
+    throw new Error(message);
+  }
+
+  if (!result || typeof result !== 'object' || !('success' in result) || result.success !== true) {
+    throw new Error('We could not confirm your enquiry was sent. Please try again.');
+  }
+}
+
 export async function fetchAIInsights(tasks: any[]): Promise<AIInsightResponse> {
   try {
     const res = await fetch(`${API_BASE}/ai-insights`, {

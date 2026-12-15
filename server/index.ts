@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { processEnquiry } from './enquiry';
 
 dotenv.config();
 
@@ -51,6 +52,11 @@ app.get('/api/health', (_req, res) => {
     version: 'v4.8',
     timestamp: new Date().toISOString(),
   });
+});
+
+app.post('/api/enquiries/send', async (req, res) => {
+  const result = await processEnquiry(req.body);
+  res.status(result.status).json(result.body);
 });
 
 // Organization Routes

@@ -130,10 +130,10 @@ export const CTASection: React.FC<CTASectionProps> = ({
               >
                 <div className="w-full h-full rounded-[22px] bg-gradient-to-tr from-[#f15e1c] to-[#fab60a] flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:scale-[1.02]">
                   <img
-                    src="/assets/astrav-logo-hero.png"
+                    src="/assets/astrav-logo.png"
                     alt="Astrav logo"
-                    width={566}
-                    height={472}
+                    width={1536}
+                    height={1024}
                     className="w-[80%] h-auto object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
                     decoding="async"
                   />

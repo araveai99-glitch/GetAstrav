@@ -10,10 +10,10 @@ export const AstravLogo: React.FC<AstravLogoProps> = ({
   alt = 'Astrav Logo',
 }) => (
   <img
-    src="/assets/astrav-logo-transparent.png"
+    src="/assets/astrav-logo.png"
     alt={alt}
-    width={768}
-    height={768}
+    width={1536}
+    height={1024}
     className={`object-contain ${className ?? ''}`}
     decoding="async"
   />

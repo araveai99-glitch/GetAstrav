@@ -21,12 +21,16 @@ export const Footer: React.FC = () => {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-brand-peach/60 pb-12"
         >
           <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center gap-2">
+            <a
+              href="https://getastrav.com/"
+              aria-label="Astrav homepage"
+              className="flex items-center gap-2 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+            >
               <div className="w-20 h-20 shrink-0 flex items-center justify-center">
                 <AstravLogo className="w-full h-full scale-110 select-none" />
               </div>
               <span className="font-extrabold text-2xl text-espresso tracking-tight">Astrav</span>
-            </div>
+            </a>
             <p className="text-base sm:text-lg text-terracotta leading-relaxed max-w-xl font-normal text-left sm:text-justify">
               The goal-driven operating system with automated progress rollups, AI planning, and enterprise governance.
             </p>
@@ -137,10 +141,14 @@ export const Footer: React.FC = () => {
 
           {/* ARAV INNOVATIONS FOOTER BRAND ATTRIBUTION */}
           <div className="pt-6 border-t border-brand-peach/40 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-y-4">
-            <div className="flex items-center justify-start gap-4 sm:gap-6 shrink-0 lg:justify-self-start">
-              <div className="w-14 h-14 xs:w-20 xs:h-20 shrink-0 flex items-center justify-center">
+            <div className="flex items-center justify-start gap-3 sm:gap-4 shrink-0 lg:justify-self-start">
+              <a
+                href="https://getastrav.com/"
+                aria-label="Astrav homepage"
+                className="w-14 h-14 xs:w-20 xs:h-20 shrink-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+              >
                 <AstravLogo className="w-full h-full select-none" />
-              </div>
+              </a>
               <a
                 href="https://aravinnovations.com"
                 target="_blank"
@@ -148,22 +156,15 @@ export const Footer: React.FC = () => {
                 className="inline-flex items-center justify-start hover:opacity-95 transition-opacity group"
                 title="Arav Innovations - Elevating Brands, One Click at a Time"
               >
-                <picture>
-                  <source
-                    type="image/webp"
-                    srcSet="/assets/powered-by-arav-sm.webp 203w, /assets/powered-by-arav.webp 380w"
-                    sizes="(max-width: 640px) 160px, 203px"
-                  />
-                  <img
-                    src="/assets/powered-by-arav-sm.webp"
-                    alt="Powered by Arav Innovations - Elevating Brands, One Click at a Time"
-                    width={203}
-                    height={68}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-10 xs:h-14 sm:h-16 md:h-16 lg:h-[68px] w-auto object-contain drop-shadow-sm shrink-0 group-hover:scale-[1.02] transition-transform"
-                  />
-                </picture>
+                <img
+                  src="/assets/powered-by-arav-footer.webp"
+                  alt="Powered by Arav Innovations - Elevating Brands, One Click at a Time"
+                  width={364}
+                  height={89}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 xs:h-14 sm:h-16 lg:h-14 xl:h-16 w-auto object-contain shrink-0 group-hover:scale-[1.02] transition-transform"
+                />
               </a>
             </div>
             <div role="group" aria-label="Follow Astrav" className="w-fit max-w-full flex flex-col items-center gap-2 justify-self-center">
