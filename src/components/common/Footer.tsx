@@ -157,10 +157,10 @@ export const Footer: React.FC = () => {
                 title="Arav Innovations - Elevating Brands, One Click at a Time"
               >
                 <img
-                  src="/assets/powered-by-arav-footer.webp"
+                  src="/assets/WhatsApp%20Image%202026-12-15%20at%204.43.23%20PM-transparent.png"
                   alt="Powered by Arav Innovations - Elevating Brands, One Click at a Time"
-                  width={364}
-                  height={89}
+                  width={1600}
+                  height={533}
                   loading="lazy"
                   decoding="async"
                   className="h-10 xs:h-14 sm:h-16 lg:h-14 xl:h-16 w-auto object-contain shrink-0 group-hover:scale-[1.02] transition-transform"
