@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedBarChart, AnimatedNumber, AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 type AnalyticsMode = 'leadership' | 'execution';
 
@@ -164,7 +165,7 @@ export const Analytics: React.FC = () => {
                     Strategic OKR Health
                   </span>
                   <div className="flex items-baseline justify-between">
-                    <span className="font-heading font-extrabold text-3xl text-brand-green">91.4%</span>
+                    <AnimatedNumber value={91.4} decimals={1} suffix="%" className="font-heading font-extrabold text-3xl text-brand-green" />
                     <span className="text-xs font-bold text-brand-green bg-brand-green-light px-2 py-0.5 rounded-full">
                       +4.2% MoM
                     </span>
@@ -177,7 +178,7 @@ export const Analytics: React.FC = () => {
                     Milestone Run Rate
                   </span>
                   <div className="flex items-baseline justify-between">
-                    <span className="font-heading font-extrabold text-3xl text-brand-orange">84.2%</span>
+                    <AnimatedNumber value={84.2} decimals={1} suffix="%" className="font-heading font-extrabold text-3xl text-brand-orange" />
                     <span className="text-xs font-bold text-brand-orange bg-brand-orange-light px-2 py-0.5 rounded-full">
                       On Track
                     </span>
@@ -190,7 +191,7 @@ export const Analytics: React.FC = () => {
                     SLA Compliance
                   </span>
                   <div className="flex items-baseline justify-between">
-                    <span className="font-heading font-extrabold text-3xl text-espresso">96.8%</span>
+                    <AnimatedNumber value={96.8} decimals={1} suffix="%" className="font-heading font-extrabold text-3xl text-espresso" />
                     <span className="text-xs font-bold text-brand-green bg-brand-green-light px-2 py-0.5 rounded-full">
                       Zero Breaches
                     </span>
@@ -265,16 +266,12 @@ export const Analytics: React.FC = () => {
                           </span>
                         </div>
                       </div>
-                      <div className="w-full h-3 rounded-full bg-white border border-brand-peach/50 p-0.5 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: milestone.progress }}
-                          transition={{
-                            duration: shouldReduceMotion ? 0 : 0.8,
-                            ease: 'easeOut',
-                            delay: milestone.delay,
-                          }}
-                          className={`h-full ${milestone.barClass} rounded-full`}
+                      <div className="h-3 rounded-full border border-brand-peach/50 bg-white p-0.5">
+                        <AnimatedProgress
+                          value={parseInt(milestone.progress, 10)}
+                          delay={milestone.delay}
+                          className={milestone.barClass}
+                          trackClassName="h-full bg-white"
                         />
                       </div>
                     </div>
@@ -435,10 +432,7 @@ export const Analytics: React.FC = () => {
                 <span className="text-espresso">Company Health Pulse</span>
                 <span className="text-brand-green font-bold">94.8% Safe</span>
               </div>
-              <div className="flex gap-1.5 h-2">
-                <div className="w-4/5 bg-brand-green rounded-full" />
-                <div className="w-1/5 bg-brand-orange rounded-full" />
-              </div>
+              <AnimatedProgress value={94.8} className="bg-brand-green" trackClassName="h-2 bg-brand-orange/40" />
             </div>
           </div>
 
@@ -477,13 +471,16 @@ export const Analytics: React.FC = () => {
                 <span className="text-espresso font-bold">Sprint Burndown</span>
                 <span className="text-brand-green font-bold">18 Tasks/Day</span>
               </div>
-              <div className="flex items-end gap-1 h-7 pt-1">
-                <div className="w-1/5 h-4 bg-brand-green/40 rounded-sm" />
-                <div className="w-1/5 h-5 bg-brand-green/60 rounded-sm" />
-                <div className="w-1/5 h-6 bg-brand-green/80 rounded-sm" />
-                <div className="w-1/5 h-7 bg-brand-green rounded-sm" />
-                <div className="w-1/5 h-5 bg-brand-orange rounded-sm" />
-              </div>
+              <AnimatedBarChart
+                className="h-7"
+                items={[
+                  { label: 'Mon', value: 58, color: 'bg-brand-green/40' },
+                  { label: 'Tue', value: 71, color: 'bg-brand-green/60' },
+                  { label: 'Wed', value: 86, color: 'bg-brand-green/80' },
+                  { label: 'Thu', value: 100, color: 'bg-brand-green' },
+                  { label: 'Fri', value: 71, color: 'bg-brand-orange' },
+                ]}
+              />
             </div>
           </div>
 

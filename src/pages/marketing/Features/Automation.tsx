@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 interface AutomationStep {
   stepNumber: number;
@@ -396,18 +397,11 @@ export const Automation: React.FC = () => {
                 {currentStep.visualDetail.progressValue}% Completed
               </motion.span>
             </div>
-            <div className="w-full h-3.5 rounded-full bg-white border border-brand-peach/50 p-0.5 overflow-hidden">
-              <motion.div
-                initial={false}
-                animate={{ width: `${currentStep.visualDetail.progressValue}%` }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
-                className={`h-full rounded-full ${
-                  currentStepIdx === 2
-                    ? 'bg-brand-green'
-                    : 'bg-gradient-to-r from-amber-500 via-brand-orange to-brand-green'
-                }`}
-              />
-            </div>
+            <AnimatedProgress
+              value={currentStep.visualDetail.progressValue}
+              className={currentStepIdx === 2 ? 'bg-brand-green' : 'bg-gradient-to-r from-amber-500 via-brand-orange to-brand-green'}
+              trackClassName="h-3.5 bg-white border border-brand-peach/50"
+            />
           </div>
 
           {/* Explanation */}
@@ -452,15 +446,7 @@ export const Automation: React.FC = () => {
                 <span>Default Trigger Window:</span>
                 <span className="text-brand-orange">4h Before SLA</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-white border border-brand-peach/40 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '80%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="h-full bg-brand-orange rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={80} className="bg-brand-orange" trackClassName="h-2 bg-white border border-brand-peach/40" />
             </div>
           </div>
 
@@ -568,15 +554,7 @@ export const Automation: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" /> +15% Instantly
                 </span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '85%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-brand-green h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={85} className="bg-brand-green" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 

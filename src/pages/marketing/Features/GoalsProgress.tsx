@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Target, ArrowRight } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 export const GoalsProgress: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -65,15 +66,7 @@ export const GoalsProgress: React.FC = () => {
                 <span className="text-terracotta">Calculated Rollup:</span>
                 <span className="text-brand-green font-bold">100% Granular Math</span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '100%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-brand-green h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={100} className="bg-brand-green" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 
@@ -114,15 +107,7 @@ export const GoalsProgress: React.FC = () => {
                 <span className="text-terracotta">Aggregated Milestones:</span>
                 <span className="text-brand-orange font-bold">Active SLA Cascade</span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '84%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-brand-orange h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={84} className="bg-brand-orange" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 

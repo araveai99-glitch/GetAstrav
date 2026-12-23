@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 interface Compartment {
   id: string;
@@ -520,15 +521,7 @@ export const Projects: React.FC = () => {
                 <span className="text-terracotta">Container Progress</span>
                 <span className="font-bold text-amber-700">88%</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-white border border-brand-peach/40 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '88%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut', delay: 0.2 }}
-                  className="h-full bg-amber-500 rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={88} className="bg-amber-500" trackClassName="h-2 bg-white border border-brand-peach/40" delay={0.2} />
               <span className="text-xs text-terracotta-muted block text-right font-mono">
                 → Cascades +8.8% to Company OKR
               </span>

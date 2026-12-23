@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, BrainCircuit, Zap, ShieldAlert, Bot, CheckCircle2, ShieldCheck, Check } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 export const AIIntelligence: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -104,15 +105,7 @@ export const AIIntelligence: React.FC = () => {
                 <span className="text-terracotta">Generated Output:</span>
                 <span className="text-brand-orange font-bold">3 Milestones • 12 Tasks</span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '75%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-brand-orange h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={75} className="bg-brand-orange" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 

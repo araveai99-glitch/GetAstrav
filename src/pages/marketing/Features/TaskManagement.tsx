@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 type TaskStatus = 'todo' | 'in_progress' | 'completed';
 
@@ -416,18 +417,11 @@ export const TaskManagement: React.FC = () => {
               </motion.span>
             </div>
 
-            <div className="relative w-full h-4 rounded-full bg-white border border-brand-peach/60 p-0.5 overflow-hidden">
-              <motion.div
-                initial={false}
-                animate={{ width: `${dynamicTaskProgress}%` }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
-                className={`h-full rounded-full ${
-                  dynamicTaskProgress === 100
-                    ? 'bg-brand-green'
-                    : 'bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-orange'
-                }`}
-              />
-            </div>
+            <AnimatedProgress
+              value={dynamicTaskProgress}
+              className={dynamicTaskProgress === 100 ? 'bg-brand-green' : 'bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-orange'}
+              trackClassName="h-4 bg-white border border-brand-peach/60"
+            />
           </div>
 
           {/* Subtask Checkpoints (Interactive: Click to toggle) */}
@@ -633,15 +627,7 @@ export const TaskManagement: React.FC = () => {
                 <span className="font-mono font-bold text-brand-green shrink-0">+25% Contribution</span>
               </div>
 
-              <div className="w-full h-3 rounded-full bg-white border border-brand-peach/40 p-0.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '82%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut', delay: 0.2 }}
-                  className="h-full bg-gradient-to-r from-brand-orange to-brand-green rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={82} className="bg-gradient-to-r from-brand-orange to-brand-green" trackClassName="h-3 bg-white border border-brand-peach/40" delay={0.2} />
 
               <div className="flex items-center justify-between text-xs font-mono text-terracotta-muted">
                 <span>Milestone Health: 82%</span>

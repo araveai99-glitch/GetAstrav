@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 interface LinkedTask {
   id: string;
@@ -419,15 +420,7 @@ export const Documentation: React.FC = () => {
                 <span className="text-terracotta">Time to First PR:</span>
                 <span className="text-amber-700 font-bold">2.4 Days (vs 9 Avg)</span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '27%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-amber-600 h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={27} className="bg-amber-600" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 interface RoleProfile {
   id: string;
@@ -449,15 +450,7 @@ export const Governance: React.FC = () => {
                   <Check className="w-3.5 h-3.5" /> 30-Day Auto-Revoke
                 </span>
               </div>
-              <div className="w-full bg-brand-peach/40 rounded-full h-1.5 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  whileInView={{ width: '70%' }}
-                  viewport={{ once: false }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
-                  className="bg-brand-green h-full rounded-full"
-                />
-              </div>
+              <AnimatedProgress value={70} className="bg-brand-green" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedProgress } from '../../../components/common/FeatureMotion';
 
 interface PodNode {
   id: string;
@@ -263,14 +264,11 @@ export const Teams: React.FC = () => {
                   {overallProgress}%
                 </motion.span>
               </div>
-              <div className="w-full h-3.5 rounded-full bg-surface-tier2 border border-brand-peach/50 p-0.5 overflow-hidden">
-                <motion.div
-                  initial={false}
-                  animate={{ width: `${overallProgress}%` }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green"
-                />
-              </div>
+              <AnimatedProgress
+                value={overallProgress}
+                className="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green"
+                trackClassName="h-3.5 bg-surface-tier2 border border-brand-peach/50"
+              />
               <div className="flex items-center justify-between text-[13px] sm:text-xs text-terracotta-muted pt-1">
                 <span>{streamCount} of {totalTasks} Tasks Rolled Up</span>
                 <span className="text-brand-green font-semibold flex items-center gap-1">

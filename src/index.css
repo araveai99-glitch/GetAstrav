@@ -455,5 +455,90 @@
   contain-intrinsic-size: 1px 600px;
 }
 
+/* Features-only premium viewport reveal enhancements */
+.features-animation-scope .feature-reveal-ready,
+.features-animation-scope .feature-card-reveal,
+.features-animation-scope .feature-image-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.features-animation-scope .feature-card-reveal {
+  transition-delay: var(--feature-stagger, 0ms);
+}
+
+.features-animation-scope .feature-image-reveal {
+  clip-path: inset(4% 3% 4% 3% round 18px);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.features-animation-scope .feature-reveal-ready.feature-is-visible,
+.features-animation-scope .feature-card-reveal.feature-is-visible,
+.features-animation-scope .feature-image-reveal.feature-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0 round 18px);
+  will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .features-animation-scope .feature-card-reveal {
+    transition:
+      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--feature-stagger, 0ms),
+      transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .features-animation-scope .feature-card-reveal.feature-is-visible:hover {
+    transform: translateY(-3px);
+  }
+  .features-animation-scope button,
+  .features-animation-scope a {
+    transition-duration: 240ms;
+  }
+  .features-animation-scope button:hover,
+  .features-animation-scope a:hover {
+    transition-duration: 240ms;
+  }
+}
+
+@media (max-width: 639px) {
+  .features-animation-scope .feature-reveal-ready,
+  .features-animation-scope .feature-card-reveal,
+  .features-animation-scope .feature-image-reveal {
+    transform: translateY(10px);
+    transition-duration: 450ms;
+  }
+  .features-animation-scope .feature-image-reveal {
+    clip-path: inset(2% 1%);
+  }
+  .features-animation-scope .feature-reveal-ready.feature-is-visible,
+  .features-animation-scope .feature-card-reveal.feature-is-visible,
+  .features-animation-scope .feature-image-reveal.feature-is-visible {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features-animation-scope .feature-reveal-ready,
+  .features-animation-scope .feature-card-reveal,
+  .features-animation-scope .feature-image-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .features-animation-scope .feature-card-reveal.feature-is-visible:hover {
+    transform: none;
+  }
+}
+
 
 

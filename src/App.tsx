@@ -50,6 +50,7 @@ const DeferredThreeBackground: React.FC<{ intensity?: 'hero' | 'standard' | 'sub
 // Marketing Layout Header & Navigation
 import { Navbar } from './components/common/Navbar';
 import { ScrollToTop } from './components/common/ScrollToTop';
+import { FeaturesAnimationScope } from './components/common/FeaturesAnimationScope';
 
 // Deferred below-the-fold common marketing components (code-split with preloader cache)
 const Footer = lazyWithRetry(() => loadRoute('__footer').then(m => ({ default: m.Footer })));
@@ -118,7 +119,8 @@ const MarketingLayout: React.FC = () => {
       >
         <RouteErrorBoundary>
           <Suspense fallback={<RouteTransitionFallback />}>
-            <Routes location={location} key={location.pathname}>
+            <FeaturesAnimationScope>
+              <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
               <Route path="/product" element={<Product />} />
               <Route path="/product/automated-progress-rollups" element={<AutomatedProgressRollups />} />
@@ -170,7 +172,8 @@ const MarketingLayout: React.FC = () => {
               <Route path="/recent-activity" element={<Navigate to="/app/activity" replace />} />
 
               <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+              </Routes>
+            </FeaturesAnimationScope>
           </Suspense>
         </RouteErrorBoundary>
       </main>
