@@ -43,16 +43,16 @@ export const KeyCapabilitiesPage: React.FC = () => {
 
   // Section A: 4 Core Capabilities
   const sectionARef = useRef<HTMLElement>(null);
-  const isSectionAInView = useInView(sectionARef, { once: false, amount: 0.15 });
+  const isSectionAInView = useInView(sectionARef, { once: true, amount: 0.12 });
 
   // Section B: Capability Map (Hub & Spokes)
   const sectionBRef = useRef<HTMLElement>(null);
-  const isSectionBInView = useInView(sectionBRef, { once: false, amount: 0.2 });
+  const isSectionBInView = useInView(sectionBRef, { once: true, amount: 0.15 });
   const [selectedCapability, setSelectedCapability] = useState<string>('planning');
 
   // Section C: Before & After Diagram
   const sectionCRef = useRef<HTMLElement>(null);
-  const isSectionCInView = useInView(sectionCRef, { once: false, amount: 0.2 });
+  const isSectionCInView = useInView(sectionCRef, { once: true, amount: 0.15 });
   const [activeTab, setActiveTab] = useState<'both' | 'before' | 'after'>('both');
 
   // Interactive Card 3 state (Automatic Progress demo)
@@ -199,37 +199,49 @@ export const KeyCapabilitiesPage: React.FC = () => {
         className="pt-4 sm:pt-6 pb-4 sm:pb-6 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-[1520px] 2xl:max-w-[1600px] mx-auto w-full text-left"
       >
         <div className="text-left w-full max-w-4xl mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-          <h2 className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl text-espresso text-left">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl text-espresso text-left"
+          >
             Four Core Capabilities
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta text-left">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-sm sm:text-base text-terracotta text-left"
+          >
             Designed to bridge the gap between high-level ambition and ground-level execution.
-          </p>
+          </motion.p>
         </div>
 
         {/* 4 Balanced Cards with Unique Animated Visuals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-stretch w-full">
           {/* CARD 1: Goal Planning */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
             animate={
               isSectionAInView || shouldReduceMotion
                 ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 28 }
+                : { opacity: 0, y: shouldReduceMotion ? 0 : 16 }
             }
-            transition={{ duration: 0.5, delay: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
             className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-                <IllustratedCardBadge variant="goal" size="md" stepNumber="01" />
+                <div className="transition-transform duration-200 group-hover:scale-105">
+                  <IllustratedCardBadge variant="goal" size="md" stepNumber="01" />
+                </div>
                 <span className="text-xs font-mono font-bold text-brand-orange bg-brand-orange-light px-2.5 sm:px-3 py-1 rounded-full border border-brand-orange/30 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                   PILLAR 01
                 </span>
               </div>
 
-              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1">
+              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1 group-hover:text-brand-orange transition-colors duration-200">
                 Goal Planning
               </h3>
               <p className="text-sm sm:text-base font-semibold text-brand-orange mb-2 sm:mb-3">
@@ -240,22 +252,14 @@ export const KeyCapabilitiesPage: React.FC = () => {
               </p>
 
               {/* Unique Visual 1: Goal Hierarchy & Decomposition */}
-              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-2.5">
+              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-2.5 transition-colors duration-200 group-hover:bg-surface-tier1/60">
                 <div className="text-xs font-mono font-bold text-terracotta-muted uppercase tracking-wider mb-1 flex items-center justify-between">
                   <span>Goal Decomposition</span>
                   <span className="text-brand-orange font-semibold">Active</span>
                 </div>
 
                 {/* Top Node: North Star */}
-                <motion.div
-                  animate={
-                    isSectionAInView && !shouldReduceMotion
-                      ? { scale: [1, 1.02, 1] }
-                      : {}
-                  }
-                  transition={{ duration: 2.5, repeat: Infinity }}
-                  className="p-2.5 sm:p-3 bg-white rounded-xl border border-brand-orange/40 shadow-xs flex items-center justify-between"
-                >
+                <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-brand-orange/40 shadow-xs flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0" />
                     <span className="text-xs min-[375px]:text-sm font-heading font-bold text-espresso truncate">
@@ -265,16 +269,16 @@ export const KeyCapabilitiesPage: React.FC = () => {
                   <span className="text-xs font-mono font-bold text-brand-orange bg-brand-orange-light px-2 py-0.5 rounded-md shrink-0 ml-2">
                     Top Goal
                   </span>
-                </motion.div>
+                </div>
 
                 {/* Animated Connector Stems */}
                 <div className="relative pl-4 sm:pl-5 space-y-2 border-l-2 border-dashed border-brand-orange/40 ml-2.5 sm:ml-3 py-1">
                   <motion.div
-                    initial={{ opacity: 0, x: -8 }}
+                    initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -8 }}
                     animate={
-                      isSectionAInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }
+                      isSectionAInView ? { opacity: 1, x: 0 } : { opacity: 0, x: shouldReduceMotion ? 0 : -8 }
                     }
-                    transition={{ duration: 0.4, delay: 0.25 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="p-2 sm:p-2.5 bg-white rounded-lg border border-brand-peach/60 text-xs min-[375px]:text-sm flex items-center justify-between gap-2"
                   >
                     <span className="text-espresso font-medium truncate">
@@ -286,11 +290,11 @@ export const KeyCapabilitiesPage: React.FC = () => {
                   </motion.div>
 
                   <motion.div
-                    initial={{ opacity: 0, x: -8 }}
+                    initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -8 }}
                     animate={
-                      isSectionAInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }
+                      isSectionAInView ? { opacity: 1, x: 0 } : { opacity: 0, x: shouldReduceMotion ? 0 : -8 }
                     }
-                    transition={{ duration: 0.4, delay: 0.4 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
                     className="p-2 sm:p-2.5 bg-white rounded-lg border border-brand-peach/60 text-xs min-[375px]:text-sm flex items-center justify-between gap-2"
                   >
                     <span className="text-espresso font-medium truncate">
@@ -312,25 +316,27 @@ export const KeyCapabilitiesPage: React.FC = () => {
 
           {/* CARD 2: Connected Work */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
             animate={
               isSectionAInView || shouldReduceMotion
                 ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 28 }
+                : { opacity: 0, y: shouldReduceMotion ? 0 : 16 }
             }
-            transition={{ duration: 0.5, delay: 0.2 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-green/40 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-                <IllustratedCardBadge variant="projects" size="md" stepNumber="02" />
+                <div className="transition-transform duration-200 group-hover:scale-105">
+                  <IllustratedCardBadge variant="projects" size="md" stepNumber="02" />
+                </div>
                 <span className="text-xs font-mono font-bold text-brand-green bg-brand-green-light px-2.5 sm:px-3 py-1 rounded-full border border-brand-green/30 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                   PILLAR 02
                 </span>
               </div>
 
-              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1">
+              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1 group-hover:text-brand-green transition-colors duration-200">
                 Connected Work
               </h3>
               <p className="text-sm sm:text-base font-semibold text-brand-green mb-2 sm:mb-3">
@@ -341,7 +347,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
               </p>
 
               {/* Unique Visual 2: Connected Chain of 3 Linked Elements */}
-              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-3">
+              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-3 transition-colors duration-200 group-hover:bg-surface-tier1/60">
                 <div className="text-xs font-mono font-bold text-terracotta-muted uppercase tracking-wider mb-1 flex items-center justify-between">
                   <span>Linked Execution Chain</span>
                   <span className="text-brand-green font-semibold">100% Linked</span>
@@ -376,17 +382,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 {/* Animated Signal Traveling along connection */}
                 <div className="w-full bg-white rounded-lg p-2 sm:p-2.5 border border-brand-peach/60 flex items-center justify-between text-xs min-[375px]:text-sm gap-2">
                   <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                    <motion.div
-                      animate={
-                        isSectionAInView && !shouldReduceMotion
-                          ? { x: [0, 6, 0] }
-                          : {}
-                      }
-                      transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="shrink-0"
-                    >
-                      <Zap className="w-3.5 h-3.5 text-brand-green" />
-                    </motion.div>
+                    <Zap className="w-3.5 h-3.5 text-brand-green shrink-0" />
                     <span className="text-terracotta text-xs min-[375px]:text-sm truncate">
                       Task update triggers parent refresh
                     </span>
@@ -406,25 +402,27 @@ export const KeyCapabilitiesPage: React.FC = () => {
 
           {/* CARD 3: Automatic Progress */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
             animate={
               isSectionAInView || shouldReduceMotion
                 ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 28 }
+                : { opacity: 0, y: shouldReduceMotion ? 0 : 16 }
             }
-            transition={{ duration: 0.5, delay: 0.3 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-                <IllustratedCardBadge variant="progress" size="md" stepNumber="03" />
+                <div className="transition-transform duration-200 group-hover:scale-105">
+                  <IllustratedCardBadge variant="progress" size="md" stepNumber="03" />
+                </div>
                 <span className="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2.5 sm:px-3 py-1 rounded-full border border-amber-200 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                   PILLAR 03
                 </span>
               </div>
 
-              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1">
+              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1 group-hover:text-amber-700 transition-colors duration-200">
                 Automatic Progress
               </h3>
               <p className="text-sm sm:text-base font-semibold text-amber-600 mb-2 sm:mb-3">
@@ -508,25 +506,27 @@ export const KeyCapabilitiesPage: React.FC = () => {
 
           {/* CARD 4: Team Visibility */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
             animate={
               isSectionAInView || shouldReduceMotion
                 ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 28 }
+                : { opacity: 0, y: shouldReduceMotion ? 0 : 16 }
             }
-            transition={{ duration: 0.5, delay: 0.4 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
             className="w-full bg-white rounded-3xl p-4.5 min-[375px]:p-5 sm:p-7 border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between group min-w-0 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-                <IllustratedCardBadge variant="teams" size="md" stepNumber="04" />
+                <div className="transition-transform duration-200 group-hover:scale-105">
+                  <IllustratedCardBadge variant="teams" size="md" stepNumber="04" />
+                </div>
                 <span className="text-xs font-mono font-bold text-espresso bg-surface-tier1 px-2.5 sm:px-3 py-1 rounded-full border border-brand-peach/50 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                   PILLAR 04
                 </span>
               </div>
 
-              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1">
+              <h3 className="font-heading font-extrabold text-[19px] sm:text-2xl text-espresso mb-1 group-hover:text-brand-orange transition-colors duration-200">
                 Team Visibility
               </h3>
               <p className="text-sm sm:text-base font-semibold text-brand-orange mb-2 sm:mb-3">
@@ -559,7 +559,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-brand-green" />
                     <span className="text-xs font-mono font-bold text-brand-green">
                       92% Done
                     </span>
@@ -605,19 +605,39 @@ export const KeyCapabilitiesPage: React.FC = () => {
         className="pt-4 sm:pt-6 pb-4 sm:pb-6 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-[1520px] mx-auto w-full"
       >
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-          <span className="text-xs min-[375px]:text-sm font-mono font-bold text-brand-orange uppercase tracking-wider">
+          <motion.span
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs min-[375px]:text-sm font-mono font-bold text-brand-orange uppercase tracking-wider inline-block"
+          >
             Interactive Ecosystem
-          </span>
-          <h2 className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl lg:text-4xl text-espresso">
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl lg:text-4xl text-espresso"
+          >
             One Workspace. Connected Work.
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="text-sm sm:text-base text-terracotta"
+          >
             Select any capability around the Astrav core to see how they work together in real-time.
-          </p>
+          </motion.p>
         </div>
 
         {/* Interactive Capability Map Container */}
-        <div className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-brand-peach/80 shadow-warm-lg">
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+          animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-brand-peach/80 shadow-warm-lg"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
             {/* Visual Map (7 Cols on LG) */}
             <div className="lg:col-span-7 flex items-center justify-center">
@@ -625,32 +645,21 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 {/* Outer Decorative Ambient Glow */}
                 <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brand-orange/5 blur-3xl pointer-events-none" />
 
-                {/* Central Astrav Core Node */}
+                {/* Central Astrav Core Node - Transparent/Seamlessly Blended */}
                 <motion.div
-                  initial={{ scale: 0.6, opacity: 0 }}
+                  initial={{ scale: shouldReduceMotion ? 1 : 0.85, opacity: 0 }}
                   animate={
                     isSectionBInView || shouldReduceMotion
                       ? { scale: 1, opacity: 1 }
-                      : { scale: 0.6, opacity: 0 }
+                      : { scale: shouldReduceMotion ? 1 : 0.85, opacity: 0 }
                   }
-                  transition={{ duration: 0.55 }}
-                  className="relative z-20 w-24 h-24 min-[360px]:w-28 min-[360px]:h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-espresso via-[#3d261e] to-espresso text-white shadow-warm-xl flex flex-col items-center justify-center border-4 border-brand-peach/80"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative z-20 w-24 h-24 min-[360px]:w-28 min-[360px]:h-28 sm:w-36 sm:h-36 rounded-full bg-white text-espresso flex flex-col items-center justify-center border-2 border-brand-peach/70 shadow-warm-sm"
                 >
-                  {/* Concentric Pulse Rings */}
-                  <motion.div
-                    animate={
-                      isSectionBInView && !shouldReduceMotion
-                        ? { scale: [1, 1.25, 1], opacity: [0.6, 0, 0.6] }
-                        : {}
-                    }
-                    transition={{ duration: 3, repeat: Infinity }}
-                    className="absolute inset-0 rounded-full border-2 border-brand-orange/40 pointer-events-none"
-                  />
-
                   <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-brand-orange flex items-center justify-center mb-0.5 sm:mb-1 shadow-md">
                     <Activity className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white" />
                   </div>
-                  <span className="font-heading font-extrabold text-xs sm:text-base tracking-tight text-white leading-tight">
+                  <span className="font-heading font-extrabold text-xs sm:text-base tracking-tight text-espresso leading-tight">
                     Astrav
                   </span>
                   <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-brand-orange font-bold">
@@ -663,12 +672,15 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 <div className="absolute top-1 left-1 min-[360px]:top-2 min-[360px]:left-2 sm:top-6 sm:left-6 z-30 w-[calc(50%-8px)] min-[360px]:w-[calc(50%-10px)] sm:w-auto sm:max-w-[210px]">
                   <motion.button
                     type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => setSelectedCapability('planning')}
-                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
+                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
                       selectedCapability === 'planning'
-                        ? 'bg-brand-orange-light border-brand-orange shadow-warm-md scale-[1.01] sm:scale-105'
-                        : 'bg-white border-brand-peach/80 hover:border-brand-orange/40 hover:bg-surface-tier1 shadow-xs'
+                        ? 'bg-brand-orange-light border-brand-orange shadow-warm-md scale-[1.01] sm:scale-[1.03]'
+                        : 'bg-white border-brand-peach/80 hover:border-brand-orange/40 hover:bg-surface-tier1 hover:-translate-y-0.5 shadow-xs'
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 min-w-0">
@@ -689,12 +701,15 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 <div className="absolute top-1 right-1 min-[360px]:top-2 min-[360px]:right-2 sm:top-6 sm:right-6 z-30 w-[calc(50%-8px)] min-[360px]:w-[calc(50%-10px)] sm:w-auto sm:max-w-[210px]">
                   <motion.button
                     type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => setSelectedCapability('connected')}
-                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
+                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
                       selectedCapability === 'connected'
-                        ? 'bg-brand-green-light border-brand-green shadow-warm-md scale-[1.01] sm:scale-105'
-                        : 'bg-white border-brand-peach/80 hover:border-brand-green/40 hover:bg-surface-tier1 shadow-xs'
+                        ? 'bg-brand-green-light border-brand-green shadow-warm-md scale-[1.01] sm:scale-[1.03]'
+                        : 'bg-white border-brand-peach/80 hover:border-brand-green/40 hover:bg-surface-tier1 hover:-translate-y-0.5 shadow-xs'
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 min-w-0">
@@ -715,12 +730,15 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 <div className="absolute bottom-1 left-1 min-[360px]:bottom-2 min-[360px]:left-2 sm:bottom-6 sm:left-6 z-30 w-[calc(50%-8px)] min-[360px]:w-[calc(50%-10px)] sm:w-auto sm:max-w-[210px]">
                   <motion.button
                     type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => setSelectedCapability('rollups')}
-                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
+                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
                       selectedCapability === 'rollups'
-                        ? 'bg-amber-50 border-amber-400 shadow-warm-md scale-[1.01] sm:scale-105'
-                        : 'bg-white border-brand-peach/80 hover:border-amber-400/40 hover:bg-surface-tier1 shadow-xs'
+                        ? 'bg-amber-50 border-amber-400 shadow-warm-md scale-[1.01] sm:scale-[1.03]'
+                        : 'bg-white border-brand-peach/80 hover:border-amber-400/40 hover:bg-surface-tier1 hover:-translate-y-0.5 shadow-xs'
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 min-w-0">
@@ -741,12 +759,15 @@ export const KeyCapabilitiesPage: React.FC = () => {
                 <div className="absolute bottom-1 right-1 min-[360px]:bottom-2 min-[360px]:right-2 sm:bottom-6 sm:right-6 z-30 w-[calc(50%-8px)] min-[360px]:w-[calc(50%-10px)] sm:w-auto sm:max-w-[210px]">
                   <motion.button
                     type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => setSelectedCapability('visibility')}
-                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
+                    className={`w-full p-2 min-[360px]:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between min-h-[64px] min-[360px]:min-h-[68px] sm:min-h-0 cursor-pointer ${
                       selectedCapability === 'visibility'
-                        ? 'bg-brand-orange-light border-brand-orange shadow-warm-md scale-[1.01] sm:scale-105'
-                        : 'bg-white border-brand-peach/80 hover:border-brand-orange/40 hover:bg-surface-tier1 shadow-xs'
+                        ? 'bg-brand-orange-light border-brand-orange shadow-warm-md scale-[1.01] sm:scale-[1.03]'
+                        : 'bg-white border-brand-peach/80 hover:border-brand-orange/40 hover:bg-surface-tier1 hover:-translate-y-0.5 shadow-xs'
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 min-w-0">
@@ -896,7 +917,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 4. SECTION C: FROM EVERYDAY WORK TO CLEAR RESULTS (BEFORE & AFTER DIAGRAM) */}
@@ -905,12 +926,22 @@ export const KeyCapabilitiesPage: React.FC = () => {
         className="pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-[1520px] 2xl:max-w-[1600px] mx-auto w-full text-left"
       >
         <div className="text-left w-full max-w-4xl mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-          <h2 className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl lg:text-4xl text-espresso text-left">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading font-extrabold text-[26px] min-[375px]:text-[28px] sm:text-3xl lg:text-4xl text-espresso text-left"
+          >
             From Everyday Work to Clear Results
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta text-left">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-sm sm:text-base text-terracotta text-left"
+          >
             See the difference between disconnected manual tracking and Astrav's automated execution system.
-          </p>
+          </motion.p>
 
           {/* View Toggle on Mobile/Tablet */}
           <div className="inline-flex sm:hidden p-1 bg-white rounded-xl border border-brand-peach mt-2.5">
@@ -1135,10 +1166,10 @@ export const KeyCapabilitiesPage: React.FC = () => {
       {/* 5. FINAL CTA SECTION */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-12 max-w-5xl mx-auto w-full text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="p-8 sm:p-12 rounded-3xl bg-white border border-brand-peach/80 shadow-warm-xl flex flex-col items-center space-y-5"
         >
           <div className="w-14 h-14 rounded-2xl bg-brand-orange-light border border-brand-orange/30 flex items-center justify-center text-brand-orange">
@@ -1155,11 +1186,12 @@ export const KeyCapabilitiesPage: React.FC = () => {
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
+              type="button"
               onClick={openDemoModal}
-              className="btn-brand-primary px-7 py-3.5 text-base font-heading font-bold shadow-md shadow-brand-orange/30 inline-flex items-center gap-2"
+              className="group btn-brand-primary px-7 py-3.5 text-base font-heading font-bold shadow-md shadow-brand-orange/30 hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Book a Demo</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           </div>
         </motion.div>

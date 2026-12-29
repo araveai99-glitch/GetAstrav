@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { CheckSquare, FolderGit2, Flag, Target, ArrowRight, Sparkles } from 'lucide-react';
+import { AnimatedNumber, AnimatedProgress } from '../common/FeatureMotion';
 
 interface RollupStep {
   id: string;
@@ -68,7 +69,9 @@ const ROLLUP_STEPS: RollupStep[] = [
 
 export const RollupHeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.05 });
+  const stepsInView = useInView(stepsRef, { once: true, amount: 0.15 });
   const shouldReduceMotion = useReducedMotion();
 
   // Staggered node animation variants
@@ -77,26 +80,25 @@ export const RollupHeroSection: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.12,
-        delayChildren: 0.1,
+        staggerChildren: shouldReduceMotion ? 0 : 0.09,
+        delayChildren: shouldReduceMotion ? 0 : 0.05,
       },
     },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 12, scale: 0.98 },
+    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
     visible: {
       opacity: 1,
       y: 0,
-      scale: 1,
-      transition: { duration: 0.4, ease: 'easeOut' },
+      transition: { duration: shouldReduceMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
   return (
     <section
       ref={sectionRef}
-      className="relative pt-[86px] sm:pt-[92px] lg:pt-20 pb-6 sm:pb-8 lg:pb-10 px-4 sm:px-6 lg:px-[60px] max-w-[1720px] 2xl:max-w-[1840px] mx-auto overflow-hidden w-full"
+      className="relative pt-[80px] sm:pt-[86px] lg:pt-16 pb-4 sm:pb-6 lg:pb-7 px-4 sm:px-6 lg:px-[60px] max-w-[1720px] 2xl:max-w-[1840px] mx-auto overflow-hidden w-full"
     >
       {/* Subtle Ambient Decorative Glow */}
       <motion.div
@@ -113,7 +115,7 @@ export const RollupHeroSection: React.FC = () => {
       />
 
       {/* Main Hero Area: Balanced 42:58 layout on desktop, stacked on mobile */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-8 xl:gap-12 mb-8 sm:mb-12 lg:mb-16 w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-7 lg:gap-8 xl:gap-10 mb-6 sm:mb-8 lg:mb-10 w-full">
         {/* Left Column: Heading and Supporting Text (42% on desktop) */}
         <div className="w-full lg:w-[42%] text-left space-y-3 sm:space-y-4 shrink-0">
           <motion.h1
@@ -143,51 +145,46 @@ export const RollupHeroSection: React.FC = () => {
           transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
           className="w-full lg:w-[58%] flex items-center justify-center lg:justify-end"
         >
-          <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] rounded-2xl sm:rounded-3xl lg:rounded-none overflow-hidden lg:overflow-visible">
-            {/* Desktop & Tablet: landscape composition with natural edge blending */}
+          <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] overflow-hidden lg:overflow-visible">
             <source
-              media="(min-width: 640px)"
-              srcSet="/assets/astrav_automated_rollup_hero_768.webp 768w, /assets/astrav_automated_rollup_hero_960.webp 960w, /assets/astrav_automated_rollup_hero_1280.webp 1280w, /assets/astrav_automated_rollup_hero.webp 1920w"
-              sizes="(min-width: 1840px) 998px, (min-width: 1024px) calc((100vw - 120px) * 0.58), (min-width: 668px) 620px, calc(100vw - 48px)"
-              type="image/webp"
+              srcSet="/assets/astrav_automated_rollup_hero_480.avif 480w, /assets/astrav_automated_rollup_hero_768.avif 768w, /assets/astrav_automated_rollup_hero_960.avif 960w, /assets/astrav_automated_rollup_hero_1280.avif 1280w, /assets/astrav_automated_rollup_hero.avif 1590w"
+              sizes="(min-width: 1840px) 1040px, (min-width: 1024px) min(960px, calc((100vw - 120px) * 0.58)), (min-width: 640px) min(620px, calc(100vw - 48px)), min(540px, calc(100vw - 32px))"
+              type="image/avif"
             />
-            {/* Mobile: dedicated high-clarity retina mobile visual with rounded corners */}
             <source
-              srcSet="/assets/astrav_automated_rollup_mobile_480.webp 480w, /assets/astrav_automated_rollup_mobile_768.webp 768w, /assets/astrav_automated_rollup_mobile.webp 1200w"
-              sizes="(min-width: 572px) 540px, calc(100vw - 32px)"
+              srcSet="/assets/astrav_automated_rollup_hero_480.webp 480w, /assets/astrav_automated_rollup_hero_768.webp 768w, /assets/astrav_automated_rollup_hero_960.webp 960w, /assets/astrav_automated_rollup_hero_1280.webp 1280w, /assets/astrav_automated_rollup_hero.webp 1590w"
+              sizes="(min-width: 1840px) 1040px, (min-width: 1024px) min(960px, calc((100vw - 120px) * 0.58)), (min-width: 640px) min(620px, calc(100vw - 48px)), min(540px, calc(100vw - 32px))"
               type="image/webp"
             />
             <img
-              src="/assets/astrav_automated_rollup_hero.png"
-              srcSet="/assets/astrav_automated_rollup_hero.png 1920w"
-              sizes="(min-width: 1840px) 998px, (min-width: 1024px) calc((100vw - 120px) * 0.58), (min-width: 668px) 620px, calc(100vw - 48px)"
+              src="/assets/astrav_automated_rollup_hero.webp"
               alt="Astrav Automated Progress Rollups - Live progress monitoring across tasks, projects, and goals"
-              width={1920}
-              height={1223}
+              width={1590}
+              height={989}
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="w-full h-auto object-contain select-none"
+              className="w-full h-auto object-contain select-none [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_5%,black_95%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_5%,black_95%,transparent_100%)] [-webkit-mask-composite:source-in]"
             />
           </picture>
         </motion.div>
       </div>
 
       {/* Section Divider & Step Flow Header */}
-      <div className="text-left w-full max-w-5xl 2xl:max-w-6xl space-y-1 sm:space-y-2 mb-4 sm:mb-6 pt-6 sm:pt-8 border-t border-brand-peach/60">
+      <div ref={stepsRef} className="text-left w-full max-w-5xl 2xl:max-w-6xl space-y-1 sm:space-y-1.5 mb-4 sm:mb-5 pt-5 sm:pt-6 border-t border-brand-peach/60">
         <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.35, delay: 0.05 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+          animate={stepsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
           className="text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-espresso tracking-tight font-heading leading-tight text-left break-words"
         >
           Every Task Moves the Bigger Goal <span className="text-brand-orange">Forward.</span>
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.35, delay: 0.12 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+          animate={stepsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-sm sm:text-base lg:text-lg text-terracotta leading-relaxed font-normal max-w-4xl text-left"
         >
           Complete everyday work and watch project and goal progress update automatically.
@@ -199,8 +196,8 @@ export const RollupHeroSection: React.FC = () => {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7 relative"
+          animate={stepsInView ? 'visible' : 'hidden'}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 relative"
         >
           {ROLLUP_STEPS.map((item, index) => {
             const Icon = item.icon;
@@ -210,68 +207,61 @@ export const RollupHeroSection: React.FC = () => {
               <motion.div
                 key={item.id}
                 variants={itemVariants}
-                className="relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 min-h-[160px] sm:min-h-[200px] lg:min-h-[240px] border-2 border-brand-peach/80 shadow-warm-md hover:shadow-warm-xl transition-all duration-300 flex flex-col justify-between group"
+                className="relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 min-h-[150px] sm:min-h-[180px] lg:min-h-[205px] border-2 border-brand-peach/80 shadow-warm-md hover:border-brand-orange/40 hover:shadow-warm-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 {/* Connector Arrow for Desktop */}
                 {!isLast && (
-                  <div className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border-2 border-brand-peach shadow-warm-md items-center justify-center text-brand-orange hover:scale-110 transition-transform">
-                    <ArrowRight className="w-4 h-4" />
+                  <div className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white border-2 border-brand-peach shadow-warm-md items-center justify-center text-brand-orange group-hover:border-brand-orange/50 transition-colors duration-200">
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 )}
 
                 <div>
                   {/* Top row: step, prominent icon, & badge */}
-                  <div className="flex items-center justify-between mb-3.5 sm:mb-5">
+                  <div className="flex items-center justify-between mb-3 sm:mb-4">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <div
-                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs ${item.badgeBg} ${item.badgeText}`}
+                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs transition-transform duration-200 group-hover:scale-105 ${item.badgeBg} ${item.badgeText}`}
                       >
-                        <Icon className="w-5.5 h-5.5 sm:w-6 sm:h-6" strokeWidth={2} />
+                        <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={2} />
                       </div>
                       <span className="text-[11px] sm:text-xs font-mono font-bold text-terracotta-muted/90 bg-surface-tier1 px-2.5 py-1 rounded-full border border-brand-peach/50">
                         STEP 0{item.step}
                       </span>
                     </div>
                     <span
-                      className={`inline-flex items-center font-heading font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-lg ${item.badgeBg} ${item.badgeText}`}
+                      className={`inline-flex items-center font-heading font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-lg transition-colors duration-200 ${item.badgeBg} ${item.badgeText}`}
                     >
                       {item.title}
                     </span>
                   </div>
 
                   {/* Title and subtitle */}
-                  <h3 className="font-heading font-extrabold text-base sm:text-xl lg:text-2xl text-espresso leading-snug group-hover:text-brand-orange transition-colors">
+                  <h3 className="font-heading font-extrabold text-base sm:text-lg lg:text-xl text-espresso leading-snug group-hover:text-brand-orange transition-colors duration-200">
                     {item.example}
                   </h3>
-                  <p className="text-xs sm:text-sm lg:text-base text-terracotta-muted font-normal mt-0.5 sm:mt-1.5">
+                  <p className="text-xs sm:text-sm text-terracotta-muted font-normal mt-0.5 sm:mt-1">
                     {item.subtitle}
                   </p>
                 </div>
 
                 {/* Progress bar visual indicator */}
-                <div className="mt-3.5 sm:mt-6 pt-2.5 sm:pt-4 border-t border-brand-peach/50">
-                  <div className="flex items-center justify-between text-xs sm:text-sm mb-1.5 sm:mb-2 font-medium">
+                <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-brand-peach/50">
+                  <div className="flex items-center justify-between text-xs sm:text-sm mb-1.5 font-medium">
                     <span className="text-terracotta-muted text-[11px] sm:text-sm font-semibold">Rollup Progress</span>
-                    <span className="font-heading font-extrabold text-sm sm:text-lg text-espresso">
-                      {item.progress}%
-                    </span>
-                  </div>
-                  <div className="w-full h-2.5 sm:h-3.5 rounded-full bg-surface-tier1 overflow-hidden border border-brand-peach/50 p-0.5">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={
-                        isInView
-                          ? { width: `${item.progress}%` }
-                          : { width: 0 }
-                      }
-                      transition={{
-                        duration: 0.65,
-                        delay: 0.15 + index * 0.1,
-                        ease: 'easeOut',
-                      }}
-                      className={`h-full rounded-full ${item.barColor}`}
+                    <AnimatedNumber
+                      value={item.progress}
+                      suffix="%"
+                      className="font-heading font-extrabold text-sm sm:text-lg text-espresso tabular-nums"
                     />
                   </div>
+                  <AnimatedProgress
+                    value={item.progress}
+                    delay={0.1 + index * 0.08}
+                    label={`${item.title} Rollup Progress`}
+                    trackClassName="h-2.5 sm:h-3 bg-surface-tier1 border border-brand-peach/50 p-0.5"
+                    className={`${item.barColor} group-hover:brightness-105`}
+                  />
                 </div>
               </motion.div>
             );
@@ -280,12 +270,12 @@ export const RollupHeroSection: React.FC = () => {
 
         {/* Informative Flow Indicator Underneath */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={{ duration: 0.35, delay: 0.5 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+          animate={stepsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.38 }}
           className="mt-3 sm:mt-4 text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white/90 border border-brand-peach/80 shadow-warm-xs text-xs sm:text-sm font-semibold text-terracotta">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white/90 border border-brand-peach/80 shadow-warm-xs hover:border-brand-orange/40 hover:shadow-warm-sm transition-all duration-200 text-xs sm:text-sm font-semibold text-terracotta">
             <Sparkles className="w-3.5 h-3.5 text-brand-orange shrink-0" />
             <span>Zero manual status reports — every completed item automatically rolls up</span>
           </div>

@@ -103,17 +103,17 @@ export const Governance: React.FC = () => {
   const activeRole = ROLES.find((r) => r.id === selectedRoleId) || ROLES[0];
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[88px] sm:pt-24 lg:pt-20 pb-8 sm:pb-12 flex flex-col space-y-10 sm:space-y-12 selection:bg-brand-orange selection:text-white">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[80px] sm:pt-20 lg:pt-16 pb-6 sm:pb-8 flex flex-col space-y-6 sm:space-y-8 selection:bg-brand-orange selection:text-white">
       {/* ==================================================================== */}
       {/* HERO SECTION: Balanced two-column split layout on desktop, stacked on mobile */}
       {/* ==================================================================== */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-10 xl:gap-12 mb-2 sm:mb-4 lg:mb-6 w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-7 lg:gap-10 xl:gap-12 w-full">
         {/* Left Column: Heading and Supporting Text */}
         <div className="w-full lg:w-[50%] xl:w-[48%] 2xl:w-[46%] text-left space-y-3 sm:space-y-4 shrink-0">
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: 'easeOut' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
             className="w-full max-w-full box-border text-[28px] min-[375px]:text-[29px] min-[390px]:text-[30px] min-[430px]:text-[32px] sm:text-[40px] lg:text-[34px] xl:text-[40px] 2xl:text-[46px] font-extrabold text-espresso tracking-tight font-heading leading-[1.12] sm:leading-[1.15] text-left [overflow-wrap:break-word]"
           >
             <span className="block text-espresso">
@@ -125,9 +125,9 @@ export const Governance: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="text-base min-[375px]:text-lg sm:text-xl text-terracotta leading-relaxed font-normal max-w-lg text-left"
           >
             Map every team member cleanly: Person → Role → Allowed Actions. Protect strategic goals and billing while empowering builders with complete day-to-day autonomy.
@@ -136,9 +136,9 @@ export const Governance: React.FC = () => {
 
         {/* Right Column: Prominent Governance & RBAC Supporting Visual */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="w-full lg:w-[50%] xl:w-[52%] 2xl:w-[54%] flex items-center justify-center lg:justify-end"
         >
           <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] overflow-hidden lg:overflow-visible">
@@ -171,52 +171,72 @@ export const Governance: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.05 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="p-4 xs:p-6 sm:p-8 lg:p-10 bg-white rounded-3xl border-2 border-brand-peach/80 shadow-warm-md hover:shadow-warm-lg transition-shadow relative overflow-hidden"
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border-2 border-brand-peach/80 shadow-warm-md hover:shadow-warm-lg transition-shadow duration-300 relative overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-brand-peach/50 relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-brand-peach/50 relative z-10">
           <div>
-            <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+            <motion.h2
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+            >
               Role-to-Permission <span className="text-brand-orange">Flow</span>
-            </h2>
-            <p className="text-base text-terracotta mt-1.5 leading-relaxed">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base text-terracotta mt-1 leading-relaxed"
+            >
               Select an example role to see how permissions cascade dynamically to permitted and protected actions.
-            </p>
+            </motion.p>
           </div>
 
-          <div className="flex items-center gap-2 text-[13px] font-heading font-semibold text-terracotta-muted bg-surface-tier1 px-3 py-1.5 rounded-xl border border-brand-peach/50 self-start sm:self-auto">
+          <div className="flex items-center gap-2 text-[13px] font-heading font-semibold text-terracotta-muted bg-surface-tier1 px-3 py-1.5 rounded-xl border border-brand-peach/50 hover:border-brand-orange/30 transition-colors duration-200 self-start sm:self-auto">
             <Key className="w-4 h-4 text-brand-orange" />
             <span>Least-Privilege Security</span>
           </div>
         </div>
 
         {/* 3 Step Interactive Cascade: Person → Role → Available Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch relative z-10">
           {/* Column 1: Person & Role Selector (4 cols) */}
-          <div className="lg:col-span-4 space-y-3.5">
+          <div className="lg:col-span-4 space-y-3">
             <span className="text-xs font-mono font-bold text-terracotta-muted uppercase tracking-wider block">
               1. Select Example Role:
             </span>
 
-            {ROLES.map((role) => {
+            {ROLES.map((role, idx) => {
               const isSelected = selectedRoleId === role.id;
 
               return (
                 <motion.button
                   key={role.id}
                   type="button"
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.35,
+                    delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.07,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
                   onClick={() => setSelectedRoleId(role.id)}
-                  className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer select-none flex items-center justify-between group ${
+                  className={`w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer select-none flex items-center justify-between group ${
                     isSelected
-                      ? 'bg-brand-orange-light/50 border-brand-orange shadow-warm-md scale-[1.02]'
-                      : 'bg-surface-tier1/50 border-brand-peach/40 hover:border-brand-peach hover:bg-surface-tier1'
+                      ? 'bg-brand-orange-light/50 border-brand-orange shadow-warm-md scale-[1.01]'
+                      : 'bg-surface-tier1/50 border-brand-peach/40 hover:border-brand-peach hover:bg-surface-tier1 hover:-translate-y-0.5 hover:shadow-warm-xs'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-13 h-13 rounded-2xl flex items-center justify-center font-heading font-extrabold text-base transition-all group-hover:scale-105 group-hover:rotate-2 shrink-0 ${
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center font-heading font-extrabold text-base transition-transform duration-200 group-hover:scale-105 shrink-0 ${
                         isSelected
                           ? 'bg-gradient-to-br from-brand-orange to-[#d94e10] text-white shadow-md shadow-brand-orange/30'
                           : 'bg-gradient-to-br from-[#fff4ed] to-[#ffe5d6] text-brand-orange border border-brand-orange/30 shadow-xs shadow-brand-orange/10'
@@ -245,7 +265,7 @@ export const Governance: React.FC = () => {
             })}
 
             {/* Role Context Card */}
-            <div className="p-4 rounded-2xl bg-surface-tier1/60 border border-brand-peach/50 text-sm text-terracotta leading-relaxed mt-4">
+            <div className="p-3.5 rounded-2xl bg-surface-tier1/60 border border-brand-peach/50 text-sm text-terracotta leading-relaxed mt-3">
               <span className="font-heading font-bold text-espresso block mb-1">
                 Active Role Scope
               </span>
@@ -254,37 +274,50 @@ export const Governance: React.FC = () => {
           </div>
 
           {/* Column 2: Available Actions Matrix (8 cols) */}
-          <div className="lg:col-span-8 bg-surface-tier1/40 rounded-3xl p-4 xs:p-5 sm:p-7 border border-brand-peach/70 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-8 bg-surface-tier1/40 rounded-3xl p-4 sm:p-6 border border-brand-peach/70 flex flex-col justify-between space-y-4">
             <div>
-              <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4 pb-4 mb-4 border-b border-brand-peach/50">
+              <div className="relative flex items-start sm:items-center justify-between gap-3 sm:gap-4 pb-3.5 mb-4 border-b border-brand-peach/50">
                 <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
                   <ShieldCheck className="w-6 h-6 text-brand-orange shrink-0 mt-0.5 sm:mt-0" />
                   <h4 className="font-heading font-extrabold text-[16px] xs:text-[17px] sm:text-lg text-espresso leading-snug">
                     Available Actions for {activeRole.title}
                   </h4>
                 </div>
-                <span className="text-xs font-mono font-bold text-terracotta-muted bg-white/80 border border-brand-peach/50 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                <span className="text-xs font-mono font-bold text-terracotta-muted bg-white/80 border border-brand-peach/50 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap tabular-nums">
                   {activeRole.permissions.filter((p) => p.allowed).length} Permitted
                 </span>
+                {/* Subtle progressive connection line */}
+                <motion.div
+                  key={`line-${activeRole.id}`}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-brand-orange/60 via-brand-green/50 to-transparent pointer-events-none"
+                />
               </div>
 
               {/* Permission List Items */}
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {activeRole.permissions.map((perm, idx) => (
                   <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, x: 6 }}
+                    key={`${activeRole.id}-${idx}`}
+                    initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 6 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.25, delay: idx * 0.05 }}
-                    className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col min-[360px]:flex-row min-[360px]:items-center justify-between gap-2.5 sm:gap-4 ${
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.25,
+                      delay: shouldReduceMotion ? 0 : idx * 0.045,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`group/row p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 flex flex-col min-[360px]:flex-row min-[360px]:items-center justify-between gap-2.5 sm:gap-4 ${
                       perm.allowed
-                        ? 'bg-white border-brand-green/40 shadow-warm-2xs hover:border-brand-green'
-                        : 'bg-white/50 border-brand-peach/30 opacity-70'
+                        ? 'bg-white border-brand-green/40 shadow-warm-2xs hover:border-brand-green hover:-translate-y-0.5 hover:shadow-warm-xs'
+                        : 'bg-white/50 border-brand-peach/30 opacity-75 hover:opacity-90'
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 transition-transform duration-200 group-hover/row:scale-105 ${
                           perm.allowed
                             ? 'bg-gradient-to-br from-[#edf7f3] to-[#daf1e7] text-brand-green border border-brand-green/30 shadow-xs'
                             : 'bg-gradient-to-br from-surface-tier1 to-surface-tier2 text-terracotta-muted border border-brand-peach/50'
@@ -322,12 +355,12 @@ export const Governance: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-brand-peach/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-xs sm:text-[13px] text-terracotta-muted">
+            <div className="pt-3.5 border-t border-brand-peach/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-xs sm:text-[13px] text-terracotta-muted">
               <span className="leading-relaxed flex-1 min-w-0">
                 All permission modifications emit immutable cryptographic events.
               </span>
               <span className="font-heading font-bold text-brand-green shrink-0 whitespace-nowrap self-start sm:self-auto flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-green" />
                 <span>Instant Role Propagation</span>
               </span>
             </div>
@@ -336,37 +369,39 @@ export const Governance: React.FC = () => {
       </motion.div>
 
       {/* 3. Redesigned Premium Feature Cards with Micro-Widgets */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         {/* Card 1: Audit Transparency */}
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.05 }}
-          transition={{ duration: 0.4, delay: 0.05 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-          className="p-4.5 min-[375px]:p-5 sm:p-7 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-brand-orange/40 hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+          className="p-4 sm:p-6 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-brand-orange/40 hover:shadow-warm-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-              <IllustratedCardBadge variant="governance" size="md" />
+            <div className="flex items-center justify-between gap-3 mb-3.5 min-w-0">
+              <div className="transition-transform duration-200 group-hover:scale-105">
+                <IllustratedCardBadge variant="governance" size="md" />
+              </div>
               <span className="text-xs font-mono font-bold text-brand-orange bg-brand-orange-light px-2.5 sm:px-3 py-1 rounded-full border border-brand-orange/20 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                 SOC2 Ready
               </span>
             </div>
 
-            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 leading-snug">
+            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 leading-snug group-hover:text-brand-orange transition-colors duration-200">
               Full Audit Transparency
             </h3>
-            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4 sm:mb-5">
+            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4">
               Every role change, deliverable signoff, and target override is recorded with actor ID and timestamp.
             </p>
 
             {/* Micro Audit Log Ticker */}
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 space-y-1.5 font-mono text-xs">
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 space-y-1.5 font-mono text-xs transition-colors duration-200 group-hover:bg-surface-tier1">
               <div className="flex justify-between text-terracotta-muted">
                 <span>Recent Event</span>
                 <span className="text-brand-green font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" /> Verified
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-green" /> Verified
                 </span>
               </div>
               <div className="p-2 bg-white rounded-xl border border-brand-peach/40 text-espresso truncate">
@@ -375,7 +410,7 @@ export const Governance: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-brand-orange">
+          <div className="mt-4 pt-3 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-brand-orange">
             <span>Immutable Audit Trail</span>
           </div>
         </motion.div>
@@ -384,28 +419,30 @@ export const Governance: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.05 }}
-          transition={{ duration: 0.4, delay: 0.12 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-          className="p-4.5 min-[375px]:p-5 sm:p-7 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-brand-green/40 hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+          className="p-4 sm:p-6 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-brand-green/40 hover:shadow-warm-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-              <IllustratedCardBadge variant="control" size="md" />
+            <div className="flex items-center justify-between gap-3 mb-3.5 min-w-0">
+              <div className="transition-transform duration-200 group-hover:scale-105">
+                <IllustratedCardBadge variant="control" size="md" />
+              </div>
               <span className="text-xs font-mono font-bold text-brand-green bg-brand-green-light px-2.5 sm:px-3 py-1 rounded-full border border-brand-green/20 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                 Safe Defaults
               </span>
             </div>
 
-            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 leading-snug">
+            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 leading-snug group-hover:text-brand-green transition-colors duration-200">
               Least-Privilege by Default
             </h3>
-            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4 sm:mb-5">
+            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4">
               New team members are assigned strictly to their active pod. They never see sensitive executive billing, equity, or unrelated strategic targets.
             </p>
 
             {/* Micro Default Scope Status */}
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 flex items-center justify-between text-xs sm:text-sm font-mono">
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 flex items-center justify-between text-xs sm:text-sm font-mono transition-colors duration-200 group-hover:bg-surface-tier1">
               <span className="text-terracotta">Executive Target Access:</span>
               <span className="text-brand-orange font-bold flex items-center gap-1">
                 <Lock className="w-3.5 h-3.5" /> Protected
@@ -413,7 +450,7 @@ export const Governance: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-brand-green">
+          <div className="mt-4 pt-3 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-brand-green">
             <span>Zero Accidental Exposure</span>
           </div>
         </motion.div>
@@ -422,46 +459,48 @@ export const Governance: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.05 }}
-          transition={{ duration: 0.4, delay: 0.19 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-          className="p-4.5 min-[375px]:p-5 sm:p-7 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-amber-400/40 hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.19, ease: [0.16, 1, 0.3, 1] }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+          className="p-4 sm:p-6 bg-white rounded-3xl border-2 border-brand-peach/80 hover:border-amber-400/40 hover:shadow-warm-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-w-0">
-              <IllustratedCardBadge variant="teams" size="md" />
+            <div className="flex items-center justify-between gap-3 mb-3.5 min-w-0">
+              <div className="transition-transform duration-200 group-hover:scale-105">
+                <IllustratedCardBadge variant="teams" size="md" />
+              </div>
               <span className="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2.5 sm:px-3 py-1 rounded-full border border-amber-200 shrink-0 max-w-[65%] truncate sm:max-w-none sm:whitespace-nowrap">
                 1-Click Scope
               </span>
             </div>
 
-            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 leading-snug">
+            <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 leading-snug group-hover:text-amber-700 transition-colors duration-200">
               Fast Contractor Scoping
             </h3>
-            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4 sm:mb-5">
+            <p className="text-sm sm:text-base text-terracotta leading-relaxed mb-4">
               Bring external design agencies or contract engineers into specific project containers in seconds with granular read/write rights.
             </p>
 
             {/* Micro Scoping Widget */}
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 space-y-2 text-xs sm:text-sm font-mono">
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-tier1/70 border border-brand-peach/50 space-y-2 text-xs sm:text-sm font-mono transition-colors duration-200 group-hover:bg-surface-tier1">
               <div className="flex items-center justify-between">
                 <span className="text-terracotta">Contractor Timebox:</span>
                 <span className="text-brand-green font-bold flex items-center gap-1">
                   <Check className="w-3.5 h-3.5" /> 30-Day Auto-Revoke
                 </span>
               </div>
-              <AnimatedProgress value={70} className="bg-brand-green" trackClassName="h-1.5 bg-brand-peach/40" />
+              <AnimatedProgress value={70} className="bg-brand-green group-hover:brightness-105" trackClassName="h-1.5 bg-brand-peach/40" />
             </div>
           </div>
 
-          <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-amber-700">
+          <div className="mt-4 pt-3 border-t border-brand-peach/40 flex items-center text-sm font-heading font-semibold text-amber-700">
             <span>Frictionless Onboarding</span>
           </div>
         </motion.div>
       </div>
 
       {/* CTA */}
-      <CTASection paddingY="pt-2 pb-2" paddingX="px-0" />
+      <CTASection paddingY="pt-0 pb-2" paddingX="px-0" />
     </div>
   );
 };

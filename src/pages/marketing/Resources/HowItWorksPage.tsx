@@ -28,6 +28,52 @@ interface SimTask {
   completed: boolean;
 }
 
+const CountingPercent: React.FC<{
+  value: number;
+  active: boolean;
+  className?: string;
+}> = ({ value, active, className = '' }) => {
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(reduce ? value : 0);
+  const currentRef = useRef(reduce ? value : 0);
+
+  useEffect(() => {
+    if (!active) return;
+    if (reduce) {
+      currentRef.current = value;
+      setDisplay(value);
+      return;
+    }
+
+    const from = currentRef.current;
+    const to = value;
+    if (from === to) return;
+
+    let frame = 0;
+    const start = performance.now();
+    const duration = 550;
+
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const next = Math.round(from + (to - from) * eased);
+      currentRef.current = next;
+      setDisplay(next);
+      if (t < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        currentRef.current = to;
+        setDisplay(to);
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, active, reduce]);
+
+  return <span className={`tabular-nums ${className}`}>{display}%</span>;
+};
+
 export const HowItWorksPage: React.FC = () => {
   useEffect(() => {
     document.title = 'How It Works — Astrav';
@@ -38,12 +84,12 @@ export const HowItWorksPage: React.FC = () => {
 
   // Section A: Workflow Journey
   const sectionARef = useRef<HTMLElement>(null);
-  const isSectionAInView = useInView(sectionARef, { once: false, amount: 0.2 });
+  const isSectionAInView = useInView(sectionARef, { once: true, amount: 0.12 });
   const [activeWorkflowStage, setActiveWorkflowStage] = useState<number>(0);
 
   // Section B: Interactive Progress Demonstration
   const sectionBRef = useRef<HTMLElement>(null);
-  const isSectionBInView = useInView(sectionBRef, { once: false, amount: 0.2 });
+  const isSectionBInView = useInView(sectionBRef, { once: true, amount: 0.12 });
   const [tasks, setTasks] = useState<SimTask[]>([
     { id: 'task-1', name: 'Finish user workflow design', dept: 'Design Pod', weight: 33, completed: true },
     { id: 'task-2', name: 'Review security compliance', dept: 'Governance Pod', weight: 33, completed: false },
@@ -53,8 +99,12 @@ export const HowItWorksPage: React.FC = () => {
 
   // Section C: Hub and Spoke
   const sectionCRef = useRef<HTMLElement>(null);
-  const isSectionCInView = useInView(sectionCRef, { once: false, amount: 0.2 });
+  const isSectionCInView = useInView(sectionCRef, { once: true, amount: 0.12 });
   const [selectedSpoke, setSelectedSpoke] = useState<string>('goals');
+
+  // Section D: Final CTA
+  const sectionDRef = useRef<HTMLElement>(null);
+  const isSectionDInView = useInView(sectionDRef, { once: true, amount: 0.15 });
 
   // Interactive Task Toggle
   const toggleTask = (id: string) => {
@@ -178,19 +228,18 @@ export const HowItWorksPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[88px] sm:pt-24 lg:pt-20 pb-12 sm:pb-16 flex flex-col space-y-10 sm:space-y-14 selection:bg-brand-orange selection:text-white">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[80px] sm:pt-20 lg:pt-16 pb-6 sm:pb-10 flex flex-col space-y-6 sm:space-y-8 selection:bg-brand-orange selection:text-white">
       
       {/* ==================================================================== */}
       {/* HERO SECTION: Balanced two-column layout on desktop, stacked on mobile */}
       {/* ==================================================================== */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-8 xl:gap-12 mb-2 sm:mb-4 lg:mb-6 w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-7 lg:gap-8 xl:gap-12 w-full">
         {/* Left Column: Heading and Supporting Text */}
         <div className="w-full lg:w-[46%] xl:w-[44%] 2xl:w-[42%] text-left space-y-3 sm:space-y-4 shrink-0">
           <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.4, delay: 0.05, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
             className="text-[25px] min-[360px]:text-[27px] min-[390px]:text-[30px] min-[430px]:text-[33px] sm:text-[42px] lg:text-[38px] xl:text-[46px] 2xl:text-[54px] font-extrabold text-espresso tracking-tight font-heading leading-[1.16] text-left"
           >
             <span className="block whitespace-nowrap">From Your First Goal</span>
@@ -200,10 +249,9 @@ export const HowItWorksPage: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.4, delay: 0.12, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="text-base min-[375px]:text-lg sm:text-xl text-terracotta leading-relaxed font-normal max-w-lg text-left"
           >
             Organize your work, connect your tasks, and see how everything moves forward.
@@ -212,10 +260,9 @@ export const HowItWorksPage: React.FC = () => {
 
         {/* Right Column: Prominent 3D Workflow Journey Supporting Visual */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="w-full lg:w-[54%] xl:w-[56%] 2xl:w-[58%] flex items-center justify-center lg:justify-end"
         >
           <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] rounded-2xl sm:rounded-3xl lg:rounded-none overflow-hidden lg:overflow-visible">
@@ -247,25 +294,37 @@ export const HowItWorksPage: React.FC = () => {
       {/* ==================================================================== */}
       {/* SECTION A — The Astrav Workflow: 5-Stage Connected Flow Journey      */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionARef}
-        className="w-full !mt-8 sm:!mt-10 px-6 sm:px-8 lg:px-10 py-5 sm:py-6 lg:py-7 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm relative overflow-hidden space-y-6"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 relative overflow-hidden space-y-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-peach/40 pb-4">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
               The 5-Stage Astrav Workflow
             </h2>
-          </div>
-          <p className="text-sm sm:text-base text-terracotta max-w-md">
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-sm sm:text-base text-terracotta max-w-md"
+          >
             Click on any stage to see real-world execution in motion.
-          </p>
+          </motion.p>
         </div>
 
         {/* Connected Journey Visual */}
-        <div className="relative pt-2">
+        <div className="relative pt-1">
           {/* Connecting Line on Desktop (lg+) */}
-          <div className="hidden lg:block absolute top-[48px] left-[8%] right-[8%] h-[3px] -z-0">
+          <div className="hidden lg:block absolute top-[44px] left-[8%] right-[8%] h-[3px] -z-0">
             <svg className="w-full h-[6px] overflow-visible" preserveAspectRatio="none">
               <line
                 x1="0"
@@ -288,7 +347,7 @@ export const HowItWorksPage: React.FC = () => {
                 animate={{
                   pathLength: isSectionAInView || shouldReduceMotion ? 1 : 0,
                 }}
-                transition={{ duration: 1.4, ease: 'easeInOut' }}
+                transition={{ duration: shouldReduceMotion ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}
               />
             </svg>
           </div>
@@ -312,29 +371,31 @@ export const HowItWorksPage: React.FC = () => {
               return (
                 <motion.div
                   key={stage.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                   animate={
                     isSectionAInView || shouldReduceMotion
                       ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 16 }
+                      : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }
                   }
-                  transition={{ duration: 0.45, delay }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => setActiveWorkflowStage(idx)}
-                  className={`cursor-pointer rounded-3xl p-5 sm:p-5.5 border transition-all duration-300 flex flex-col justify-between group ${
+                  className={`cursor-pointer rounded-3xl p-4 sm:p-5 border transition-all duration-300 flex flex-col justify-between group ${
                     isSelected
-                      ? `bg-white shadow-warm-md ring-2 scale-[1.02] ${stage.activeRing}`
-                      : 'bg-white hover:bg-surface-ambient/50 border-brand-peach/80 hover:border-brand-orange/40 shadow-[0_4px_16px_-4px_rgba(241,94,28,0.06)] hover:-translate-y-1'
+                      ? `bg-white shadow-warm-md ring-2 scale-[1.01] ${stage.activeRing}`
+                      : 'bg-white hover:bg-surface-ambient/50 border-brand-peach/80 hover:border-brand-orange/40 shadow-[0_4px_16px_-4px_rgba(241,94,28,0.06)] hover:-translate-y-1 hover:shadow-warm-md'
                   }`}
                 >
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     {/* Top Row: Illustrated Badge & Stage Tag */}
                     <div className="flex items-center justify-between">
-                      <IllustratedCardBadge
-                        variant={badgeVariant}
-                        size="sm"
-                        stepNumber={stage.step}
-                      />
-                      <span className={`font-mono font-extrabold text-xs px-2 py-0.5 rounded-full ${
+                      <div className="transition-transform duration-200 group-hover:scale-105">
+                        <IllustratedCardBadge
+                          variant={badgeVariant}
+                          size="sm"
+                          stepNumber={stage.step}
+                        />
+                      </div>
+                      <span className={`font-mono font-extrabold text-xs px-2 py-0.5 rounded-full transition-colors duration-200 ${
                         isSelected ? 'bg-brand-orange text-white' : 'bg-surface-tier1 text-terracotta-muted border border-brand-peach/50'
                       }`}>
                         STEP {stage.step}
@@ -342,7 +403,7 @@ export const HowItWorksPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <h3 className="font-heading font-extrabold text-[18px] sm:text-base text-espresso group-hover:text-brand-orange transition-colors">
+                      <h3 className="font-heading font-extrabold text-[18px] sm:text-base text-espresso group-hover:text-brand-orange transition-colors duration-200">
                         {stage.title}
                       </h3>
                       <span className="text-xs min-[375px]:text-sm font-medium text-terracotta-muted block mt-0.5">
@@ -351,14 +412,14 @@ export const HowItWorksPage: React.FC = () => {
                     </div>
 
                     {/* Stage Example Box */}
-                    <div className="p-2.5 rounded-xl bg-surface-tier1 border border-brand-peach/50 text-xs text-terracotta leading-snug">
+                    <div className="p-2.5 rounded-xl bg-surface-tier1 border border-brand-peach/50 text-xs text-terracotta leading-snug transition-colors duration-200 group-hover:bg-surface-tier1/80">
                       <span className="font-bold text-espresso block mb-0.5">Example:</span>
                       <span>{stage.example}</span>
                     </div>
                   </div>
 
                   <div className="pt-3 mt-3 border-t border-brand-peach/40 flex items-center text-xs min-[375px]:text-sm">
-                    <span className={`font-mono font-bold ${isSelected ? 'text-brand-orange' : 'text-terracotta-muted'}`}>
+                    <span className={`font-mono font-bold transition-colors duration-200 ${isSelected ? 'text-brand-orange' : 'text-terracotta-muted group-hover:text-brand-orange'}`}>
                       {isSelected ? '● Active View' : 'Click to inspect'}
                     </span>
                   </div>
@@ -369,9 +430,9 @@ export const HowItWorksPage: React.FC = () => {
         </div>
 
         {/* Selected Stage Detail Banner */}
-        <div className="p-4 rounded-2xl bg-surface-tier1 border border-brand-peach/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-tier1 border border-brand-peach/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-sm">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-orange animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0" />
             <span className="font-bold text-espresso font-heading text-sm sm:text-base">
               Current Focus: Stage {WORKFLOW_STAGES[activeWorkflowStage].step} — {WORKFLOW_STAGES[activeWorkflowStage].title}
             </span>
@@ -380,35 +441,49 @@ export const HowItWorksPage: React.FC = () => {
             {WORKFLOW_STAGES[activeWorkflowStage].example}
           </span>
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* SECTION B — Try It Yourself: Interactive Progress Demonstration      */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionBRef}
-        className="w-full !mt-6 sm:!mt-8 px-6 sm:px-8 lg:px-10 py-5 sm:py-6 lg:py-7 bg-gradient-to-b from-white via-[#fffdfa] to-surface-ambient rounded-3xl border border-brand-peach/80 shadow-warm-sm space-y-6"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-gradient-to-b from-white via-[#fffdfa] to-surface-ambient rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 space-y-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-peach/40 pb-4">
           <div className="space-y-1">
-            <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+            <motion.h2
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+              animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+            >
               See Progress Come Together.
-            </h2>
-            <p className="text-sm sm:text-base text-terracotta max-w-xl">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+              animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-sm sm:text-base text-terracotta max-w-xl"
+            >
               Check off tasks below. Watch how completing individual actions automatically rolls up into project and goal milestones.
-            </p>
+            </motion.p>
           </div>
           <button
+            type="button"
             onClick={resetTasks}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-brand-peach/80 text-sm font-heading font-bold text-espresso hover:text-brand-orange hover:border-brand-orange transition-colors shadow-warm-2xs cursor-pointer self-start sm:self-auto"
+            className="group/reset inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-brand-peach/80 text-sm font-heading font-bold text-espresso hover:text-brand-orange hover:border-brand-orange hover:shadow-warm-xs transition-all duration-200 shadow-warm-2xs cursor-pointer self-start sm:self-auto"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-brand-orange" />
+            <RotateCcw className="w-3.5 h-3.5 text-brand-orange transition-transform duration-300 group-hover/reset:-rotate-45" />
             <span>Reset Demo</span>
           </button>
         </div>
 
         {/* 2-Column Demonstration Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
           
           {/* Left: 3 Checkable Tasks */}
           <div className="lg:col-span-6 space-y-3">
@@ -416,11 +491,18 @@ export const HowItWorksPage: React.FC = () => {
               Interactive Task Queue ({completedCount}/3 Completed)
             </span>
 
-            {tasks.map((task) => (
-              <div
+            {tasks.map((task, idx) => (
+              <motion.div
                 key={task.id}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.35,
+                  delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.07,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 onClick={() => toggleTask(task.id)}
-                className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group ${
+                className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group hover:-translate-y-0.5 hover:shadow-warm-sm ${
                   task.completed
                     ? 'bg-brand-green-light/40 border-brand-green/40 shadow-warm-2xs'
                     : 'bg-white border-brand-peach/80 hover:border-brand-orange/60 shadow-warm-2xs'
@@ -428,7 +510,7 @@ export const HowItWorksPage: React.FC = () => {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
-                    className={`w-6 h-6 rounded-lg flex items-center justify-center transition-all ${
+                    className={`w-6 h-6 rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105 ${
                       task.completed
                         ? 'bg-brand-green text-white shadow-sm'
                         : 'border-2 border-brand-peach/80 bg-white group-hover:border-brand-orange'
@@ -438,7 +520,7 @@ export const HowItWorksPage: React.FC = () => {
                   </div>
                   <div className="truncate">
                     <span
-                      className={`text-sm min-[375px]:text-base font-heading font-bold block truncate transition-all ${
+                      className={`text-sm min-[375px]:text-base font-heading font-bold block truncate transition-colors duration-200 ${
                         task.completed
                           ? 'line-through text-terracotta-muted'
                           : 'text-espresso group-hover:text-brand-orange'
@@ -461,7 +543,7 @@ export const HowItWorksPage: React.FC = () => {
                 >
                   {task.completed ? 'Completed' : 'Pending'}
                 </span>
-              </div>
+              </motion.div>
             ))}
 
             <p className="text-xs font-mono text-terracotta-muted italic pt-1">
@@ -470,7 +552,7 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
           {/* Right: Connected Rollup Display */}
-          <div className="lg:col-span-6 space-y-4 p-5 sm:p-6 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-sm">
+          <div className="lg:col-span-6 space-y-4 p-5 sm:p-6 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-sm hover:border-brand-orange/30 transition-colors duration-300">
             
             {/* Project Progress Meter */}
             <div className="space-y-2">
@@ -481,18 +563,20 @@ export const HowItWorksPage: React.FC = () => {
                     Connected Project: Onboarding Engine
                   </span>
                 </div>
-                <span className="font-mono font-extrabold text-brand-orange text-base">
-                  {projectPercentage}%
-                </span>
+                <CountingPercent
+                  value={projectPercentage}
+                  active={isSectionBInView}
+                  className="font-mono font-extrabold text-brand-orange text-base"
+                />
               </div>
 
               {/* Animated Progress Bar */}
               <div className="w-full h-3 rounded-full bg-brand-peach/40 overflow-hidden">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green"
-                  initial={{ width: '40%' }}
-                  animate={{ width: `${projectPercentage}%` }}
-                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="h-full rounded-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green transition-[filter] duration-200 hover:brightness-105"
+                  initial={{ width: 0 }}
+                  animate={isSectionBInView ? { width: `${projectPercentage}%` } : { width: 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.7, ease: [0.16, 1, 0.3, 1] }}
                 />
               </div>
             </div>
@@ -534,15 +618,18 @@ export const HowItWorksPage: React.FC = () => {
                     stroke="#2e936f"
                     strokeWidth="7"
                     strokeDasharray={circumference}
-                    animate={{ strokeDashoffset }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    initial={{ strokeDashoffset: circumference }}
+                    animate={isSectionBInView ? { strokeDashoffset } : { strokeDashoffset: circumference }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
                     strokeLinecap="round"
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="font-heading font-extrabold text-base sm:text-lg text-espresso">
-                    {goalPercentage}%
-                  </span>
+                  <CountingPercent
+                    value={goalPercentage}
+                    active={isSectionBInView}
+                    className="font-heading font-extrabold text-base sm:text-lg text-espresso"
+                  />
                   <span className="text-[11px] font-mono font-bold text-brand-green">
                     {goalPercentage === 100 ? 'Achieved' : 'On Track'}
                   </span>
@@ -554,28 +641,41 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* SECTION C — One Connected View: Interactive Hub-and-Spoke Diagram   */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionCRef}
-        className="w-full p-3.5 min-[360px]:p-4 sm:p-8 lg:p-10 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm space-y-6 sm:space-y-8"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 space-y-5 sm:space-y-6"
       >
-        <div className="border-b border-brand-peach/40 pb-5">
+        <div className="border-b border-brand-peach/40 pb-4">
           <div className="space-y-1">
-            <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+            <motion.h2
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+              animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+            >
               Everything Works Together.
-            </h2>
-            <p className="text-sm sm:text-base text-terracotta">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+              animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-sm sm:text-base text-terracotta"
+            >
               Goals, projects, tasks, and team progress form one single source of organizational truth. Select any node to explore.
-            </p>
+            </motion.p>
           </div>
         </div>
 
         {/* Hub-and-Spoke Interactive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
           {/* Left/Center: Visual Spoke Nodes */}
           <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 min-[360px]:gap-3 sm:gap-4 relative p-2.5 min-[360px]:p-3 sm:p-4 rounded-2xl bg-surface-ambient border border-brand-peach/60">
@@ -620,22 +720,22 @@ export const HowItWorksPage: React.FC = () => {
               return (
                 <motion.div
                   key={spoke.id}
-                  initial={{ opacity: 0, scale: 0.94 }}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                   animate={
                     isSectionCInView || shouldReduceMotion
-                      ? { opacity: 1, scale: 1 }
-                      : { opacity: 0, scale: 0.94 }
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }
                   }
-                  transition={{ duration: 0.4, delay }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => setSelectedSpoke(spoke.id)}
                   className={`cursor-pointer rounded-2xl sm:rounded-3xl p-3.5 min-[360px]:p-4 sm:p-5 border transition-all duration-300 flex flex-col justify-between group h-full min-h-[148px] sm:min-h-[168px] ${
                     isSelected
-                      ? 'bg-white border-brand-orange shadow-warm-md ring-2 ring-brand-orange/20 scale-[1.01] sm:scale-[1.02]'
-                      : 'bg-white hover:bg-surface-ambient/60 border-brand-peach/80 hover:border-brand-orange/40 shadow-[0_4px_16px_-4px_rgba(241,94,28,0.06)] hover:-translate-y-0.5'
+                      ? 'bg-white border-brand-orange shadow-warm-md ring-2 ring-brand-orange/20 scale-[1.01]'
+                      : 'bg-white hover:bg-surface-ambient/60 border-brand-peach/80 hover:border-brand-orange/40 shadow-[0_4px_16px_-4px_rgba(241,94,28,0.06)] hover:-translate-y-0.5 hover:shadow-warm-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-3 mb-2.5 sm:mb-3 min-w-0">
-                    <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold shrink-0 transition-transform group-hover:scale-105 shadow-sm ${
+                    <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-sm ${
                       isSelected ? 'bg-gradient-to-br from-brand-orange to-[#d94e10] text-white shadow-glow-orange' : 'bg-surface-tier1 text-brand-orange border border-brand-peach/60'
                     }`}>
                       <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
@@ -647,7 +747,7 @@ export const HowItWorksPage: React.FC = () => {
                     </span>
                   </div>
                   <div className="mt-auto">
-                    <h4 className={`font-heading font-extrabold text-[15px] sm:text-lg transition-colors leading-snug ${
+                    <h4 className={`font-heading font-extrabold text-[15px] sm:text-lg transition-colors duration-200 leading-snug ${
                       isSelected ? 'text-brand-orange' : 'text-espresso group-hover:text-brand-orange'
                     }`}>
                       {spoke.label}
@@ -666,11 +766,11 @@ export const HowItWorksPage: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedSpoke}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="p-6 sm:p-7 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-md space-y-4"
+                exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-md space-y-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs min-[375px]:text-sm font-mono font-extrabold text-brand-orange uppercase tracking-wider">
@@ -702,12 +802,18 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* FINAL CTA: See Astrav in Action. (Book a Demo button)                */}
       {/* ==================================================================== */}
-      <section className="w-full rounded-3xl bg-gradient-to-r from-[#fffbf7] via-[#fff5ee] to-[#fef2e8] p-8 sm:p-12 border-2 border-brand-peach/80 shadow-warm-md text-center space-y-5">
+      <motion.section
+        ref={sectionDRef}
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionDInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full rounded-3xl bg-gradient-to-r from-[#fffbf7] via-[#fff5ee] to-[#fef2e8] p-6 sm:p-8 lg:p-10 border-2 border-brand-peach/80 shadow-warm-md text-center space-y-4"
+      >
         <div className="max-w-xl mx-auto space-y-2">
           <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
             See Astrav in Action.
@@ -721,19 +827,19 @@ export const HowItWorksPage: React.FC = () => {
           <button
             type="button"
             onClick={openDemoModal}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-base font-heading font-bold text-white bg-brand-orange hover:bg-brand-orange-hover rounded-full shadow-lg shadow-brand-orange/30 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+            className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-base font-heading font-bold text-white bg-brand-orange hover:bg-brand-orange-hover rounded-full shadow-lg shadow-brand-orange/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
           >
             <span>Book a Demo</span>
-            <ArrowRight className="w-4.5 h-4.5" />
+            <ArrowRight className="w-4.5 h-4.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
           <Link
             to="/product/automated-progress-rollups"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-heading font-bold text-espresso bg-white hover:bg-brand-orange-light rounded-full border border-brand-peach hover:border-brand-orange hover:text-brand-orange shadow-warm-sm transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-heading font-bold text-espresso bg-white hover:bg-brand-orange-light rounded-full border border-brand-peach hover:border-brand-orange hover:text-brand-orange shadow-warm-sm hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
           >
             <span>Explore Rollup Engine</span>
           </Link>
         </div>
-      </section>
+      </motion.section>
 
     </div>
   );
