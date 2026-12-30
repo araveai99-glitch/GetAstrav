@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion';
 import {
   Users,
   CheckSquare,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CTASection } from '../../../components/common/CTASection';
 import { IllustratedCardBadge, type IllustratedBadgeVariant } from '../../../components/common/IllustratedCardBadge';
+import { AnimatedNumber } from '../../../components/common/FeatureMotion';
 
 const TEAMWORK_STAGES = [
   {
@@ -137,31 +138,32 @@ export const Managers: React.FC = () => {
 
   // Section A: Turn Plans Into Teamwork
   const sectionARef = useRef<HTMLDivElement>(null);
-  const isSectionAInView = useInView(sectionARef, { once: false, amount: 0.05 });
+  const isSectionAInView = useInView(sectionARef, { once: true, amount: 0.15 });
 
   // Section B: Spot Delays Earlier
   const sectionBRef = useRef<HTMLDivElement>(null);
-  const isSectionBInView = useInView(sectionBRef, { once: false, amount: 0.05 });
+  const isSectionBInView = useInView(sectionBRef, { once: true, amount: 0.15 });
   const [selectedTaskId, setSelectedTaskId] = useState<string>('task-1');
 
   // Section C: Team's Progress, At a Glance
   const sectionCRef = useRef<HTMLDivElement>(null);
-  const isSectionCInView = useInView(sectionCRef, { once: false, amount: 0.05 });
+  const isSectionCInView = useInView(sectionCRef, { once: true, amount: 0.18 });
+  const [hoveredMetric, setHoveredMetric] = useState<string | null>(null);
 
   const activeTask = SAMPLE_TASKS.find((t) => t.id === selectedTaskId) || SAMPLE_TASKS[0];
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[88px] sm:pt-24 lg:pt-20 pb-8 sm:pb-12 flex flex-col space-y-10 sm:space-y-12">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[80px] sm:pt-20 lg:pt-16 pb-6 sm:pb-8 flex flex-col space-y-6 sm:space-y-8">
       {/* ==================================================================== */}
       {/* HERO SECTION: Balanced two-column layout on desktop, stacked on mobile */}
       {/* ==================================================================== */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-8 xl:gap-12 mb-2 sm:mb-4 lg:mb-6 w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-7 lg:gap-8 xl:gap-12 w-full">
         {/* Left Column: Heading and Supporting Text */}
         <div className="w-full lg:w-[46%] xl:w-[44%] 2xl:w-[42%] text-left space-y-3 sm:space-y-4 shrink-0">
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: 'easeOut' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl min-[360px]:text-[32px] min-[390px]:text-[36px] min-[430px]:text-[40px] sm:text-5xl lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold text-espresso tracking-tight font-heading leading-[1.14] text-left"
           >
             Keep Your Team <br className="hidden sm:inline" />
@@ -169,9 +171,9 @@ export const Managers: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="text-base min-[375px]:text-lg sm:text-xl text-terracotta leading-relaxed font-normal max-w-lg text-left"
           >
             Organize everyday work, track progress automatically, and spot delays before they become bigger problems.
@@ -180,9 +182,9 @@ export const Managers: React.FC = () => {
 
         {/* Right Column: Prominent Manager Command Center Supporting Visual */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="w-full lg:w-[54%] xl:w-[56%] 2xl:w-[58%] flex items-center justify-center lg:justify-end"
         >
           <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] overflow-hidden lg:overflow-visible">
@@ -214,21 +216,34 @@ export const Managers: React.FC = () => {
       {/* ==================================================================== */}
       {/* SECTION A — Turn Plans Into Teamwork (Stages & Animated Connectors)  */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionARef}
-        className="w-full p-6 sm:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm relative overflow-hidden space-y-6"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 relative overflow-hidden space-y-5"
       >
         <div className="max-w-2xl space-y-1 text-left">
-          <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+          >
             Turn Plans Into Teamwork
-          </h2>
-          <p className="text-base text-terracotta mt-1 leading-relaxed">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            animate={isSectionAInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base text-terracotta mt-1 leading-relaxed"
+          >
             Organize work in 4 simple stages, from high-level planning down to finished results.
-          </p>
+          </motion.p>
         </div>
 
         {/* 4 Connected Stages */}
-        <div className="relative pt-2">
+        <div className="relative pt-1">
           {/* Animated Connecting Track Line on Desktop */}
           <div className="hidden lg:block absolute top-[44px] left-[10%] right-[10%] h-[3px] bg-brand-peach/40 -z-0">
             <motion.div
@@ -236,26 +251,25 @@ export const Managers: React.FC = () => {
               animate={{
                 width: isSectionAInView || shouldReduceMotion ? '100%' : '0%',
               }}
-              transition={{ duration: 1, ease: 'easeInOut' }}
+              transition={{ duration: shouldReduceMotion ? 0 : 1.0, ease: [0.22, 1, 0.36, 1] }}
               className="h-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
             {TEAMWORK_STAGES.map((stage, idx) => {
-              const delay = shouldReduceMotion ? 0 : 0.1 * idx;
-              const Icon = stage.icon;
+              const delay = shouldReduceMotion ? 0 : 0.08 * idx;
 
               return (
                 <motion.div
                   key={stage.id}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                   animate={
                     isSectionAInView || shouldReduceMotion
                       ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 14 }
+                      : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }
                   }
-                  transition={{ duration: 0.4, delay }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
                   className="rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div className="flex flex-col space-y-2.5 sm:space-y-3 lg:space-y-3.5">
@@ -272,12 +286,12 @@ export const Managers: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-start">
+                    <div className="flex items-center justify-start transition-transform duration-200 group-hover:scale-105 origin-left">
                       <IllustratedCardBadge variant={stage.illustrationVariant} size="md" />
                     </div>
 
                     <div>
-                      <h3 className="font-heading font-extrabold text-[17px] sm:text-lg text-espresso mb-1">
+                      <h3 className="font-heading font-extrabold text-[17px] sm:text-lg text-espresso mb-1 group-hover:text-brand-orange transition-colors duration-200">
                         {stage.title}
                       </h3>
                       <p className="text-sm text-terracotta leading-relaxed">
@@ -286,7 +300,7 @@ export const Managers: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-surface-tier1 border border-brand-peach/60 shadow-warm-2xs flex items-center justify-between text-[13px] sm:text-sm font-heading font-bold text-espresso">
+                  <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-surface-tier1 border border-brand-peach/60 shadow-warm-2xs flex items-center justify-between text-[13px] sm:text-sm font-heading font-bold text-espresso transition-colors duration-200 group-hover:bg-surface-tier1/80">
                     <span className="truncate pr-2">{stage.sampleCard}</span>
                     <CheckCircle2
                       className={`w-4 h-4 shrink-0 ${
@@ -299,41 +313,61 @@ export const Managers: React.FC = () => {
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* SECTION B — Spot Delays Earlier (Interactive Task Flow Diagram)      */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionBRef}
-        className="w-full p-6 sm:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm relative overflow-hidden space-y-6"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 relative overflow-hidden space-y-5"
       >
         <div className="max-w-2xl space-y-1 text-left">
-          <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+          >
             Know What Needs Attention.
-          </h2>
-          <p className="text-base text-terracotta mt-1 leading-relaxed">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base text-terracotta mt-1 leading-relaxed"
+          >
             Select a task below to see its status, spot delays, and review the recommended next action.
-          </p>
+          </motion.p>
         </div>
 
         {/* Interactive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
           {/* LEFT: Task Cards Selector (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-2.5">
             <div className="text-xs font-heading font-bold text-terracotta-muted uppercase tracking-wider px-1">
               Select a Task:
             </div>
 
-            {SAMPLE_TASKS.map((task) => {
+            {SAMPLE_TASKS.map((task, idx) => {
               const isSelected = selectedTaskId === task.id;
               const isBlocked = task.status === 'Blocked';
 
               return (
-                <div
+                <motion.div
                   key={task.id}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                  animate={isSectionBInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.35,
+                    delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   onClick={() => setSelectedTaskId(task.id)}
-                  className={`cursor-pointer p-3.5 rounded-2xl border transition-all duration-200 flex flex-col space-y-2 ${
+                  className={`group/task cursor-pointer p-3.5 rounded-2xl border transition-all duration-200 flex flex-col space-y-2 hover:-translate-y-0.5 hover:shadow-warm-sm ${
                     isSelected
                       ? isBlocked
                         ? 'bg-amber-50/70 border-brand-orange shadow-warm-sm ring-2 ring-brand-orange/30'
@@ -359,7 +393,7 @@ export const Managers: React.FC = () => {
                     </span>
                   </div>
 
-                  <h4 className="font-heading font-bold text-[16px] sm:text-sm text-espresso leading-snug">
+                  <h4 className="font-heading font-bold text-[16px] sm:text-sm text-espresso leading-snug group-hover/task:text-brand-orange transition-colors duration-200">
                     {task.title}
                   </h4>
 
@@ -367,7 +401,7 @@ export const Managers: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs font-mono text-terracotta">
                       <span>Progress</span>
-                      <span className="font-bold">{task.progress}%</span>
+                      <AnimatedNumber value={task.progress} suffix="%" className="font-bold tabular-nums" />
                     </div>
                     <div className="w-full h-2 rounded-full bg-white border border-brand-peach/60 overflow-hidden">
                       <motion.div
@@ -375,8 +409,12 @@ export const Managers: React.FC = () => {
                         animate={{
                           width: isSectionBInView || shouldReduceMotion ? `${task.progress}%` : '0%',
                         }}
-                        transition={{ duration: 0.8, ease: 'easeOut' }}
-                        className={`h-full rounded-full ${
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.9,
+                          delay: shouldReduceMotion ? 0 : 0.14 + idx * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className={`h-full rounded-full transition-[filter] duration-200 group-hover/task:brightness-105 ${
                           isBlocked
                             ? 'bg-brand-orange'
                             : task.status === 'Completed'
@@ -386,146 +424,177 @@ export const Managers: React.FC = () => {
                       />
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
 
           {/* RIGHT: 4-Step Diagram Flow (lg:col-span-7) */}
-          <div className="lg:col-span-7 p-5 rounded-3xl bg-surface-ambient border border-brand-peach/90 shadow-warm-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-peach/60">
-              <div>
-                <span className="text-xs font-mono font-bold text-brand-orange uppercase block">
-                  Task Detail
-                </span>
-                <h3 className="font-heading font-bold text-[18px] sm:text-base text-espresso">
-                  {activeTask.title}
-                </h3>
-              </div>
-              <span className="text-xs font-mono font-bold bg-white px-2.5 py-1 rounded-full border border-brand-peach text-terracotta">
-                Owner: {activeTask.owner}
-              </span>
-            </div>
-
-            {/* 4 Steps */}
-            <div className="space-y-3">
-              {/* Step 1: Tasks */}
-              <div className="p-3 rounded-xl bg-white border border-brand-peach/60 flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-surface-tier1 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0 border border-brand-peach/70 shadow-2xs">
-                  01
-                </div>
-                <div>
-                  <div className="text-xs font-heading font-bold text-terracotta uppercase">
-                    Assigned Work
-                  </div>
-                  <div className="text-sm sm:text-sm font-heading font-bold text-espresso">
-                    {activeTask.title} assigned to {activeTask.pod}
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2: Progress */}
-              <div className="p-3 rounded-xl bg-white border border-brand-peach/60 flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-surface-tier1 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0 border border-brand-peach/70 shadow-2xs">
-                  02
-                </div>
-                <div className="w-full space-y-1">
-                  <div className="flex justify-between items-center gap-2 text-xs font-heading font-bold text-terracotta">
-                    <span className="uppercase">Current Progress</span>
-                    <span className="font-mono text-espresso font-bold whitespace-nowrap shrink-0">{activeTask.progress}% Complete</span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-surface-ambient border border-brand-peach/60 overflow-hidden">
-                    <motion.div
-                      key={activeTask.id}
-                      initial={{ width: '0%' }}
-                      animate={{ width: `${activeTask.progress}%` }}
-                      transition={{ duration: 0.6 }}
-                      className={`h-full rounded-full ${
-                        activeTask.status === 'Blocked'
-                          ? 'bg-brand-orange'
-                          : activeTask.status === 'Completed'
-                          ? 'bg-brand-green'
-                          : 'bg-brand-yellow'
-                      }`}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3: Blocked Work */}
-              <div
-                className={`p-3 rounded-xl border flex items-start gap-2.5 transition-colors ${
-                  activeTask.status === 'Blocked'
-                    ? 'bg-brand-orange-light/50 border-brand-orange/60'
-                    : 'bg-white border-brand-peach/60'
-                }`}
+          <div className="lg:col-span-7 p-4 sm:p-5 rounded-3xl bg-surface-ambient border border-brand-peach/90 shadow-warm-xs space-y-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTask.id}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6, scale: shouldReduceMotion ? 1 : 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -6, scale: shouldReduceMotion ? 1 : 0.99 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-4"
               >
-                <div
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs ${
-                    activeTask.status === 'Blocked'
-                      ? 'bg-brand-orange text-white'
-                      : 'bg-surface-tier1 text-brand-green border border-brand-peach/70'
-                  }`}
-                >
-                  03
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-peach/60">
+                  <div>
+                    <span className="text-xs font-mono font-bold text-brand-orange uppercase block">
+                      Task Detail
+                    </span>
+                    <h3 className="font-heading font-bold text-[18px] sm:text-base text-espresso">
+                      {activeTask.title}
+                    </h3>
+                  </div>
+                  <span className="text-xs font-mono font-bold bg-white px-2.5 py-1 rounded-full border border-brand-peach text-terracotta">
+                    Owner: {activeTask.owner}
+                  </span>
                 </div>
-                <div>
+
+                {/* 4 Steps */}
+                <div className="space-y-3">
+                  {/* Step 1: Tasks */}
+                  <div className="p-3 rounded-xl bg-white border border-brand-peach/60 hover:border-brand-peach transition-colors duration-200 flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-surface-tier1 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0 border border-brand-peach/70 shadow-2xs">
+                      01
+                    </div>
+                    <div>
+                      <div className="text-xs font-heading font-bold text-terracotta uppercase">
+                        Assigned Work
+                      </div>
+                      <div className="text-sm font-heading font-bold text-espresso">
+                        {activeTask.title} assigned to {activeTask.pod}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 2: Progress */}
+                  <div className="p-3 rounded-xl bg-white border border-brand-peach/60 hover:border-brand-peach transition-colors duration-200 flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-surface-tier1 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0 border border-brand-peach/70 shadow-2xs">
+                      02
+                    </div>
+                    <div className="w-full space-y-1">
+                      <div className="flex justify-between items-center gap-2 text-xs font-heading font-bold text-terracotta">
+                        <span className="uppercase">Current Progress</span>
+                        <span className="font-mono text-espresso font-bold whitespace-nowrap shrink-0 tabular-nums">{activeTask.progress}% Complete</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-surface-ambient border border-brand-peach/60 overflow-hidden">
+                        <motion.div
+                          initial={{ width: '0%' }}
+                          animate={{ width: `${activeTask.progress}%` }}
+                          transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+                          className={`h-full rounded-full ${
+                            activeTask.status === 'Blocked'
+                              ? 'bg-brand-orange'
+                              : activeTask.status === 'Completed'
+                              ? 'bg-brand-green'
+                              : 'bg-brand-yellow'
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 3: Blocked Work */}
                   <div
-                    className={`text-xs font-heading font-bold uppercase ${
-                      activeTask.status === 'Blocked' ? 'text-brand-orange' : 'text-terracotta'
+                    className={`p-3 rounded-xl border flex items-start gap-2.5 transition-colors duration-200 ${
+                      activeTask.status === 'Blocked'
+                        ? 'bg-brand-orange-light/50 border-brand-orange/60'
+                        : 'bg-white border-brand-peach/60'
                     }`}
                   >
-                    {activeTask.status === 'Blocked' ? 'Delayed Work Detected' : 'Blocker Check'}
+                    <div
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs ${
+                        activeTask.status === 'Blocked'
+                          ? 'bg-brand-orange text-white'
+                          : 'bg-surface-tier1 text-brand-green border border-brand-peach/70'
+                      }`}
+                    >
+                      03
+                    </div>
+                    <div>
+                      <div
+                        className={`text-xs font-heading font-bold uppercase ${
+                          activeTask.status === 'Blocked' ? 'text-brand-orange' : 'text-terracotta'
+                        }`}
+                      >
+                        {activeTask.status === 'Blocked' ? 'Delayed Work Detected' : 'Blocker Check'}
+                      </div>
+                      <div className="text-sm font-heading font-bold text-espresso">
+                        {activeTask.blockerDetail || 'No delays detected. Work is moving forward on schedule.'}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-sm sm:text-sm font-heading font-bold text-espresso">
-                    {activeTask.blockerDetail || 'No delays detected. Work is moving forward on schedule.'}
-                  </div>
-                </div>
-              </div>
 
-              {/* Step 4: Next Action */}
-              <div className="p-3 rounded-xl bg-gradient-to-r from-white to-[#fffbf7] border-2 border-brand-green/60 flex items-start gap-2.5 shadow-warm-xs">
-                <div className="w-8 h-8 rounded-xl bg-brand-green text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm shadow-brand-green/30">
-                  04
-                </div>
-                <div>
-                  <div className="text-xs font-heading font-bold text-brand-green uppercase">
-                    Next Action
+                  {/* Step 4: Next Action */}
+                  <div className="p-3 rounded-xl bg-gradient-to-r from-white to-[#fffbf7] border-2 border-brand-green/60 flex items-start gap-2.5 shadow-warm-xs">
+                    <div className="w-8 h-8 rounded-xl bg-brand-green text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm shadow-brand-green/30">
+                      04
+                    </div>
+                    <div>
+                      <div className="text-xs font-heading font-bold text-brand-green uppercase">
+                        Next Action
+                      </div>
+                      <div className="text-sm font-heading font-bold text-espresso">
+                        {activeTask.nextAction}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-sm sm:text-sm font-heading font-bold text-espresso">
-                    {activeTask.nextAction}
-                  </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* SECTION C — Team's Progress, At a Glance                            */}
       {/* ==================================================================== */}
-      <section
+      <motion.section
         ref={sectionCRef}
-        className="w-full p-6 sm:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm space-y-6"
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-300 space-y-5"
       >
         <div className="max-w-2xl space-y-1 text-left">
-          <h2 className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[26px] min-[375px]:text-[28px] sm:text-3xl font-heading font-extrabold text-espresso"
+          >
             Your Team's Progress, At a Glance.
-          </h2>
-          <p className="text-base text-terracotta mt-1 leading-relaxed">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base text-terracotta mt-1 leading-relaxed"
+          >
             Keep team workloads balanced and track project deadlines without constant follow-ups.
-          </p>
+          </motion.p>
         </div>
 
         {/* 4 Connected Operational Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* 1. Team Workload */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-green/40 transition-all duration-300 flex flex-col justify-between space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            onMouseEnter={() => setHoveredMetric('workload')}
+            onMouseLeave={() => setHoveredMetric(null)}
+            onClick={() => setHoveredMetric((prev) => (prev === 'workload' ? null : 'workload'))}
+            className="group relative p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-green/40 transition-all duration-300 flex flex-col justify-between space-y-4"
+          >
             <div>
               <div className="flex items-center justify-between text-sm sm:text-xs font-heading font-bold text-terracotta mb-3">
                 <span className="flex items-center gap-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#edf7f3] to-[#daf1e7] text-brand-green border border-brand-green/30 flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#edf7f3] to-[#daf1e7] text-brand-green border border-brand-green/30 flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <Activity className="w-5.5 h-5.5 stroke-[2]" />
                   </div>
                   <span>Team Workload</span>
@@ -540,35 +609,60 @@ export const Managers: React.FC = () => {
               </p>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-brand-peach/40">
+            <div className="relative space-y-1.5 pt-2 border-t border-brand-peach/40">
+              <AnimatePresence>
+                {hoveredMetric === 'workload' && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                    className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                  >
+                    74% Capacity · Balanced
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div className="w-full h-2.5 rounded-full bg-surface-tier1 border border-brand-peach/60 overflow-hidden">
                 <motion.div
                   initial={{ width: '0%' }}
                   animate={{
                     width: isSectionCInView || shouldReduceMotion ? '74%' : '0%',
                   }}
-                  transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-brand-green"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-full bg-brand-green transition-[filter] duration-200 group-hover:brightness-105"
                 />
               </div>
               <div className="flex justify-between text-xs font-mono text-terracotta-muted">
                 <span>Healthy Distribution</span>
-                <span className="text-brand-green font-semibold">Zero Alerts</span>
+                <AnimatedNumber value={74} suffix="% Load" className="text-brand-green font-semibold tabular-nums" />
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* 2. Task Completion */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            onMouseEnter={() => setHoveredMetric('completion')}
+            onMouseLeave={() => setHoveredMetric(null)}
+            onClick={() => setHoveredMetric((prev) => (prev === 'completion' ? null : 'completion'))}
+            className="group relative p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between space-y-4"
+          >
             <div>
               <div className="flex items-center justify-between text-sm sm:text-xs font-heading font-bold text-terracotta mb-3">
                 <span className="flex items-center gap-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fff4ed] to-[#ffe5d6] text-brand-orange border border-brand-orange/30 flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fff4ed] to-[#ffe5d6] text-brand-orange border border-brand-orange/30 flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <ListChecks className="w-5.5 h-5.5 stroke-[2]" />
                   </div>
                   <span>Task Completion</span>
                 </span>
-                <span className="font-mono text-brand-orange font-bold text-xs bg-brand-orange-light px-2.5 py-0.5 rounded-full border border-brand-orange/20">88%</span>
+                <AnimatedNumber
+                  value={88}
+                  suffix="%"
+                  className="font-mono text-brand-orange font-bold text-xs bg-brand-orange-light px-2.5 py-0.5 rounded-full border border-brand-orange/20 tabular-nums"
+                />
               </div>
               <div className="text-[22px] font-extrabold font-heading text-espresso">
                 44 / 50 Tasks
@@ -578,15 +672,28 @@ export const Managers: React.FC = () => {
               </p>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-brand-peach/40">
+            <div className="relative space-y-1.5 pt-2 border-t border-brand-peach/40">
+              <AnimatePresence>
+                {hoveredMetric === 'completion' && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                    className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                  >
+                    88% · 44 / 50 Tasks
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div className="w-full h-2.5 rounded-full bg-surface-tier1 border border-brand-peach/60 overflow-hidden">
                 <motion.div
                   initial={{ width: '0%' }}
                   animate={{
                     width: isSectionCInView || shouldReduceMotion ? '88%' : '0%',
                   }}
-                  transition={{ duration: 0.9, delay: 0.25, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-brand-orange to-brand-yellow"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.95, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-full bg-gradient-to-r from-brand-orange to-brand-yellow transition-[filter] duration-200 group-hover:brightness-105"
                 />
               </div>
               <div className="flex justify-between text-xs font-mono text-terracotta-muted">
@@ -594,19 +701,31 @@ export const Managers: React.FC = () => {
                 <span className="text-brand-orange font-semibold">6 In Review</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* 3. Project Progress */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-yellow/40 transition-all duration-300 flex flex-col justify-between space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            onMouseEnter={() => setHoveredMetric('project')}
+            onMouseLeave={() => setHoveredMetric(null)}
+            onClick={() => setHoveredMetric((prev) => (prev === 'project' ? null : 'project'))}
+            className="group relative p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-yellow/50 transition-all duration-300 flex flex-col justify-between space-y-4"
+          >
             <div>
               <div className="flex items-center justify-between text-sm sm:text-xs font-heading font-bold text-terracotta mb-3">
                 <span className="flex items-center gap-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fefbf0] via-[#fef6dc] to-[#fdeec0] text-amber-700 border border-brand-yellow/35 flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fefbf0] via-[#fef6dc] to-[#fdeec0] text-amber-700 border border-brand-yellow/35 flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <TrendingUp className="w-5.5 h-5.5 stroke-[2]" />
                   </div>
                   <span>Project Progress</span>
                 </span>
-                <span className="font-mono text-amber-800 font-bold text-xs bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">91%</span>
+                <AnimatedNumber
+                  value={91}
+                  suffix="%"
+                  className="font-mono text-amber-800 font-bold text-xs bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 tabular-nums"
+                />
               </div>
               <div className="text-[22px] font-extrabold font-heading text-espresso">
                 Core Platform
@@ -616,15 +735,28 @@ export const Managers: React.FC = () => {
               </p>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-brand-peach/40">
+            <div className="relative space-y-1.5 pt-2 border-t border-brand-peach/40">
+              <AnimatePresence>
+                {hoveredMetric === 'project' && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                    className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                  >
+                    91% · Core Platform
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div className="w-full h-2.5 rounded-full bg-surface-tier1 border border-brand-peach/60 overflow-hidden">
                 <motion.div
                   initial={{ width: '0%' }}
                   animate={{
                     width: isSectionCInView || shouldReduceMotion ? '91%' : '0%',
                   }}
-                  transition={{ duration: 0.9, delay: 0.35, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-brand-yellow to-brand-green"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.95, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-full bg-gradient-to-r from-brand-yellow to-brand-green transition-[filter] duration-200 group-hover:brightness-105"
                 />
               </div>
               <div className="flex justify-between text-xs font-mono text-terracotta-muted">
@@ -632,14 +764,19 @@ export const Managers: React.FC = () => {
                 <span className="text-brand-green font-semibold">On Track</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* 4. Upcoming Deadlines */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            animate={isSectionCInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="group p-5 sm:p-6 rounded-3xl bg-white border border-brand-peach/80 shadow-[0_4px_20px_-4px_rgba(241,94,28,0.06),0_2px_6px_-2px_rgba(39,24,18,0.04)] hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/40 transition-all duration-300 flex flex-col justify-between space-y-4"
+          >
             <div>
               <div className="flex items-center justify-between text-sm sm:text-xs font-heading font-bold text-terracotta mb-3">
                 <span className="flex items-center gap-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fff4ed] to-[#ffe5d6] text-brand-orange border border-brand-orange/30 flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fff4ed] to-[#ffe5d6] text-brand-orange border border-brand-orange/30 flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <Calendar className="w-5.5 h-5.5 stroke-[2]" />
                   </div>
                   <span>Deadlines</span>
@@ -658,13 +795,13 @@ export const Managers: React.FC = () => {
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>All 3 review gates passed</span>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="text-left text-xs font-mono text-terracotta-muted">
           * Illustrative team data demonstrating automated sprint progress tracking.
         </div>
-      </section>
+      </motion.section>
 
       {/* ==================================================================== */}
       {/* FINAL CTA                                                            */}
@@ -673,7 +810,7 @@ export const Managers: React.FC = () => {
         title="Spend Less Time"
         highlightTitle="Chasing Updates."
         description="Help your engineering and product pods stay aligned, resolve blockers days earlier, and ship on schedule."
-        paddingY="pt-2 pb-2"
+        paddingY="pt-0 pb-2"
         paddingX="px-0"
       />
     </div>

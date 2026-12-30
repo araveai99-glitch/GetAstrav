@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { CheckSquare, FolderGit2, Flag, Target, ArrowRight, Sparkles } from 'lucide-react';
-import { AnimatedNumber, AnimatedProgress } from '../common/FeatureMotion';
+import { AnimatedNumber } from '../common/FeatureMotion';
 
 interface RollupStep {
   id: string;
@@ -14,6 +14,8 @@ interface RollupStep {
   badgeBg: string;
   badgeText: string;
   barColor: string;
+  hoverBorder: string;
+  hoverTitle: string;
 }
 
 const ROLLUP_STEPS: RollupStep[] = [
@@ -28,6 +30,8 @@ const ROLLUP_STEPS: RollupStep[] = [
     badgeBg: 'bg-brand-green-light',
     badgeText: 'text-brand-green',
     barColor: 'bg-brand-green',
+    hoverBorder: 'hover:border-brand-green/50',
+    hoverTitle: 'group-hover:text-brand-green',
   },
   {
     id: 'project',
@@ -40,6 +44,8 @@ const ROLLUP_STEPS: RollupStep[] = [
     badgeBg: 'bg-brand-orange-light',
     badgeText: 'text-brand-orange',
     barColor: 'bg-brand-orange',
+    hoverBorder: 'hover:border-brand-orange/50',
+    hoverTitle: 'group-hover:text-brand-orange',
   },
   {
     id: 'milestone',
@@ -52,6 +58,8 @@ const ROLLUP_STEPS: RollupStep[] = [
     badgeBg: 'bg-amber-50',
     badgeText: 'text-brand-yellow',
     barColor: 'bg-brand-yellow',
+    hoverBorder: 'hover:border-brand-yellow/70',
+    hoverTitle: 'group-hover:text-amber-700',
   },
   {
     id: 'goal',
@@ -64,6 +72,8 @@ const ROLLUP_STEPS: RollupStep[] = [
     badgeBg: 'bg-brand-orange-light',
     badgeText: 'text-brand-orange',
     barColor: 'bg-brand-orange',
+    hoverBorder: 'hover:border-brand-orange/50',
+    hoverTitle: 'group-hover:text-brand-orange',
   },
 ];
 
@@ -207,7 +217,7 @@ export const RollupHeroSection: React.FC = () => {
               <motion.div
                 key={item.id}
                 variants={itemVariants}
-                className="relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 min-h-[150px] sm:min-h-[180px] lg:min-h-[205px] border-2 border-brand-peach/80 shadow-warm-md hover:border-brand-orange/40 hover:shadow-warm-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className={`relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-6 min-h-[150px] sm:min-h-[180px] lg:min-h-[205px] border-2 border-brand-peach/80 shadow-warm-md ${item.hoverBorder} hover:shadow-warm-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
               >
                 {/* Connector Arrow for Desktop */}
                 {!isLast && (
@@ -221,7 +231,7 @@ export const RollupHeroSection: React.FC = () => {
                   <div className="flex items-center justify-between mb-3 sm:mb-4">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <div
-                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs transition-transform duration-200 group-hover:scale-105 ${item.badgeBg} ${item.badgeText}`}
+                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs transition-all duration-200 group-hover:scale-105 group-hover:shadow-sm ${item.badgeBg} ${item.badgeText}`}
                       >
                         <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={2} />
                       </div>
@@ -237,7 +247,7 @@ export const RollupHeroSection: React.FC = () => {
                   </div>
 
                   {/* Title and subtitle */}
-                  <h3 className="font-heading font-extrabold text-base sm:text-lg lg:text-xl text-espresso leading-snug group-hover:text-brand-orange transition-colors duration-200">
+                  <h3 className={`font-heading font-extrabold text-base sm:text-lg lg:text-xl text-espresso leading-snug ${item.hoverTitle} transition-colors duration-200`}>
                     {item.example}
                   </h3>
                   <p className="text-xs sm:text-sm text-terracotta-muted font-normal mt-0.5 sm:mt-1">
@@ -255,13 +265,25 @@ export const RollupHeroSection: React.FC = () => {
                       className="font-heading font-extrabold text-sm sm:text-lg text-espresso tabular-nums"
                     />
                   </div>
-                  <AnimatedProgress
-                    value={item.progress}
-                    delay={0.1 + index * 0.08}
-                    label={`${item.title} Rollup Progress`}
-                    trackClassName="h-2.5 sm:h-3 bg-surface-tier1 border border-brand-peach/50 p-0.5"
-                    className={`${item.barColor} group-hover:brightness-105`}
-                  />
+                  <div
+                    className="relative w-full h-2.5 sm:h-3 overflow-hidden rounded-full bg-surface-tier1 border border-brand-peach/50 p-0.5"
+                    role="progressbar"
+                    aria-label={`${item.title} Rollup Progress`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={item.progress}
+                  >
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={stepsInView ? { width: `${item.progress}%` } : { width: 0 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.95,
+                        delay: shouldReduceMotion ? 0 : 0.16 + index * 0.12,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`h-full rounded-full transition-[filter] duration-200 group-hover:brightness-105 ${item.barColor}`}
+                    />
+                  </div>
                 </div>
               </motion.div>
             );

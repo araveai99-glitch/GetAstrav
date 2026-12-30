@@ -89,7 +89,11 @@ export const HowItWorksPage: React.FC = () => {
 
   // Section B: Interactive Progress Demonstration
   const sectionBRef = useRef<HTMLElement>(null);
+  const rollupDisplayRef = useRef<HTMLDivElement>(null);
   const isSectionBInView = useInView(sectionBRef, { once: true, amount: 0.12 });
+  const isRollupInView = useInView(rollupDisplayRef, { once: true, amount: 0.25 });
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [hoveredChart, setHoveredChart] = useState<'project' | 'goal' | null>(null);
   const [tasks, setTasks] = useState<SimTask[]>([
     { id: 'task-1', name: 'Finish user workflow design', dept: 'Design Pod', weight: 33, completed: true },
     { id: 'task-2', name: 'Review security compliance', dept: 'Governance Pod', weight: 33, completed: false },
@@ -108,6 +112,7 @@ export const HowItWorksPage: React.FC = () => {
 
   // Interactive Task Toggle
   const toggleTask = (id: string) => {
+    setHasInteracted(true);
     setTasks((prev) =>
       prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
     );
@@ -116,6 +121,7 @@ export const HowItWorksPage: React.FC = () => {
   };
 
   const resetTasks = () => {
+    setHasInteracted(true);
     setTasks([
       { id: 'task-1', name: 'Finish user workflow design', dept: 'Design Pod', weight: 33, completed: true },
       { id: 'task-2', name: 'Review security compliance', dept: 'Governance Pod', weight: 33, completed: false },
@@ -430,17 +436,26 @@ export const HowItWorksPage: React.FC = () => {
         </div>
 
         {/* Selected Stage Detail Banner */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-tier1 border border-brand-peach/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-sm">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0" />
-            <span className="font-bold text-espresso font-heading text-sm sm:text-base">
-              Current Focus: Stage {WORKFLOW_STAGES[activeWorkflowStage].step} — {WORKFLOW_STAGES[activeWorkflowStage].title}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeWorkflowStage}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -4 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="p-3.5 sm:p-4 rounded-2xl bg-surface-tier1 border border-brand-peach/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-sm"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0" />
+              <span className="font-bold text-espresso font-heading text-sm sm:text-base">
+                Current Focus: Stage {WORKFLOW_STAGES[activeWorkflowStage].step} — {WORKFLOW_STAGES[activeWorkflowStage].title}
+              </span>
+            </div>
+            <span className="font-medium text-terracotta text-xs min-[375px]:text-sm">
+              {WORKFLOW_STAGES[activeWorkflowStage].example}
             </span>
-          </div>
-          <span className="font-medium text-terracotta text-xs min-[375px]:text-sm">
-            {WORKFLOW_STAGES[activeWorkflowStage].example}
-          </span>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </motion.section>
 
       {/* ==================================================================== */}
@@ -534,15 +549,19 @@ export const HowItWorksPage: React.FC = () => {
                   </div>
                 </div>
 
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-xs font-bold border shrink-0 ${
+                <motion.span
+                  key={`${task.id}-${task.completed}`}
+                  initial={{ opacity: 0.6, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                  className={`px-2.5 py-0.5 rounded-full text-xs font-bold border shrink-0 transition-colors duration-200 ${
                     task.completed
                       ? 'bg-brand-green/10 text-brand-green border-brand-green/30'
                       : 'bg-surface-tier1 text-terracotta border-brand-peach/60'
                   }`}
                 >
                   {task.completed ? 'Completed' : 'Pending'}
-                </span>
+                </motion.span>
               </motion.div>
             ))}
 
@@ -552,10 +571,31 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
           {/* Right: Connected Rollup Display */}
-          <div className="lg:col-span-6 space-y-4 p-5 sm:p-6 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-sm hover:border-brand-orange/30 transition-colors duration-300">
+          <div
+            ref={rollupDisplayRef}
+            className="lg:col-span-6 space-y-4 p-5 sm:p-6 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-sm hover:border-brand-orange/30 transition-colors duration-300"
+          >
             
             {/* Project Progress Meter */}
-            <div className="space-y-2">
+            <div
+              className="group/proj relative space-y-2"
+              onMouseEnter={() => setHoveredChart('project')}
+              onMouseLeave={() => setHoveredChart(null)}
+              onClick={() => setHoveredChart((prev) => (prev === 'project' ? null : 'project'))}
+            >
+              <AnimatePresence>
+                {hoveredChart === 'project' && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                    className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                  >
+                    {projectPercentage}% · Onboarding Engine
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <FolderKanban className="w-4 h-4 text-brand-orange stroke-[2]" />
@@ -565,7 +605,7 @@ export const HowItWorksPage: React.FC = () => {
                 </div>
                 <CountingPercent
                   value={projectPercentage}
-                  active={isSectionBInView}
+                  active={isRollupInView}
                   className="font-mono font-extrabold text-brand-orange text-base"
                 />
               </div>
@@ -573,10 +613,14 @@ export const HowItWorksPage: React.FC = () => {
               {/* Animated Progress Bar */}
               <div className="w-full h-3 rounded-full bg-brand-peach/40 overflow-hidden">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green transition-[filter] duration-200 hover:brightness-105"
+                  className="h-full rounded-full bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green transition-[filter] duration-200 group-hover/proj:brightness-105"
                   initial={{ width: 0 }}
-                  animate={isSectionBInView ? { width: `${projectPercentage}%` } : { width: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  animate={isRollupInView ? { width: `${projectPercentage}%` } : { width: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : hasInteracted ? 0.5 : 0.95,
+                    delay: shouldReduceMotion || hasInteracted ? 0 : 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 />
               </div>
             </div>
@@ -600,7 +644,25 @@ export const HowItWorksPage: React.FC = () => {
               </div>
 
               {/* Circular Goal Ring */}
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
+              <div
+                className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0 cursor-pointer"
+                onMouseEnter={() => setHoveredChart('goal')}
+                onMouseLeave={() => setHoveredChart(null)}
+                onClick={() => setHoveredChart((prev) => (prev === 'goal' ? null : 'goal'))}
+              >
+                <AnimatePresence>
+                  {hoveredChart === 'goal' && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                      transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                      className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                    >
+                      {goalPercentage}% · $20M ARR Goal
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 96 96">
                   <circle
                     cx="48"
@@ -619,15 +681,19 @@ export const HowItWorksPage: React.FC = () => {
                     strokeWidth="7"
                     strokeDasharray={circumference}
                     initial={{ strokeDashoffset: circumference }}
-                    animate={isSectionBInView ? { strokeDashoffset } : { strokeDashoffset: circumference }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
+                    animate={isRollupInView ? { strokeDashoffset } : { strokeDashoffset: circumference }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : hasInteracted ? 0.55 : 1.0,
+                      delay: shouldReduceMotion || hasInteracted ? 0 : 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     strokeLinecap="round"
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                   <CountingPercent
                     value={goalPercentage}
-                    active={isSectionBInView}
+                    active={isRollupInView}
                     className="font-heading font-extrabold text-base sm:text-lg text-espresso"
                   />
                   <span className="text-[11px] font-mono font-bold text-brand-green">

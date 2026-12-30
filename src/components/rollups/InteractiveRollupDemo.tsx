@@ -77,13 +77,19 @@ export const InteractiveRollupDemo: React.FC = () => {
 
   const [activeSignal, setActiveSignal] = useState(false);
   const [lastToggledId, setLastToggledId] = useState<string | null>(null);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
+  const tasksRef = useRef<HTMLDivElement>(null);
+  const hierarchyRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const tasksInView = useInView(tasksRef, { once: true, amount: 0.25 });
+  const hierarchyInView = useInView(hierarchyRef, { once: true, amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
 
   // Handle task toggle
   const toggleTask = (id: string) => {
+    setHasInteracted(true);
     setTasks((prev) =>
       prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
     );
@@ -101,6 +107,7 @@ export const InteractiveRollupDemo: React.FC = () => {
   }, [activeSignal]);
 
   const resetAll = () => {
+    setHasInteracted(true);
     setTasks([
       { id: 't1', title: 'Finish homepage design', category: 'UI / Design', completed: true },
       { id: 't2', title: 'Review the content', category: 'Copywriting', completed: false },
@@ -207,7 +214,7 @@ export const InteractiveRollupDemo: React.FC = () => {
             <button
               type="button"
               onClick={resetAll}
-              className="group/reset inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-terracotta-muted hover:text-brand-orange px-3.5 py-1.5 rounded-xl hover:bg-surface-tier1 hover:border-brand-orange/30 transition-all duration-200 cursor-pointer select-none border border-brand-peach/40"
+              className="group/reset inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-terracotta-muted hover:text-brand-orange px-3.5 py-1.5 rounded-xl hover:bg-surface-tier1 hover:border-brand-orange/35 hover:shadow-warm-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer select-none border border-brand-peach/40"
               title="Reset demonstration to default state"
             >
               <RefreshCw className="w-3.5 h-3.5 transition-transform duration-300 group-hover/reset:-rotate-45" />
@@ -219,7 +226,7 @@ export const InteractiveRollupDemo: React.FC = () => {
         {/* Desktop 2-Column / Mobile Stacked Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* LEFT: Tasks Column (Interactive Checkable Items) */}
-          <div className="lg:col-span-5 space-y-4">
+          <div ref={tasksRef} className="lg:col-span-5 space-y-4">
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-brand-green-light text-brand-green flex items-center justify-center font-bold">
@@ -248,11 +255,11 @@ export const InteractiveRollupDemo: React.FC = () => {
                   <motion.div
                     key={task.id}
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                    animate={tasksInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                     transition={{
                       duration: shouldReduceMotion ? 0 : 0.35,
-                      delay: shouldReduceMotion ? 0 : 0.1 + idx * 0.07,
-                      ease: [0.16, 1, 0.3, 1],
+                      delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
                     onClick={() => toggleTask(task.id)}
@@ -267,9 +274,9 @@ export const InteractiveRollupDemo: React.FC = () => {
                       <button
                         type="button"
                         aria-label={`Mark task ${task.title} as ${task.completed ? 'incomplete' : 'complete'}`}
-                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center transition-all ${
+                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center transition-all duration-200 ${
                           task.completed
-                            ? 'bg-brand-green text-white shadow-sm'
+                            ? 'bg-brand-green text-white shadow-sm scale-100'
                             : 'border-2 border-brand-peach group-hover:border-brand-orange text-transparent'
                         }`}
                       >
@@ -282,9 +289,9 @@ export const InteractiveRollupDemo: React.FC = () => {
 
                       <div>
                         <p
-                          className={`text-[15px] sm:text-base font-heading font-bold transition-colors ${
+                          className={`text-[15px] sm:text-base font-heading font-bold transition-all duration-200 ${
                             task.completed
-                              ? 'text-terracotta-muted line-through opacity-80'
+                              ? 'text-terracotta-muted line-through opacity-75'
                               : 'text-espresso group-hover:text-brand-orange'
                           }`}
                         >
@@ -296,15 +303,19 @@ export const InteractiveRollupDemo: React.FC = () => {
                       </div>
                     </div>
 
-                    <span
-                      className={`text-xs font-heading font-bold px-3 py-1 rounded-md ${
+                    <motion.span
+                      key={`${task.id}-${task.completed}`}
+                      initial={{ opacity: 0.6, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                      className={`text-xs font-heading font-bold px-3 py-1 rounded-md transition-colors duration-200 ${
                         task.completed
                           ? 'bg-brand-green text-white'
                           : 'bg-surface-tier1 text-terracotta-muted border border-brand-peach/40'
                       }`}
                     >
                       {task.completed ? 'Done' : 'Pending'}
-                    </span>
+                    </motion.span>
                   </motion.div>
                 );
               })}
@@ -316,15 +327,19 @@ export const InteractiveRollupDemo: React.FC = () => {
                 <span>Task Sprint Progress</span>
                 <CountingPercent
                   value={taskProgress}
-                  active={isInView}
+                  active={tasksInView}
                   className="font-mono font-bold text-espresso text-sm"
                 />
               </div>
               <div className="h-2 sm:h-2.5 w-full bg-surface-tier1 rounded-full overflow-hidden border border-brand-peach/40 p-0.5">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={isInView ? { width: `${taskProgress}%` } : { width: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
+                  animate={tasksInView ? { width: `${taskProgress}%` } : { width: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : hasInteracted ? 0.5 : 0.9,
+                    delay: shouldReduceMotion || hasInteracted ? 0 : 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="h-full bg-brand-green rounded-full transition-[filter] duration-200 hover:brightness-105"
                 />
               </div>
@@ -371,12 +386,12 @@ export const InteractiveRollupDemo: React.FC = () => {
           </div>
 
           {/* RIGHT: Rollup Hierarchy (Project → Milestone → Goal) */}
-          <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
+          <div ref={hierarchyRef} className="lg:col-span-6 space-y-3.5 sm:space-y-4">
             {/* 1. Project Progress Bar */}
             <motion.div
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              animate={hierarchyInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="group p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl bg-surface-tier1 border-2 border-brand-peach/60 shadow-warm-xs hover:border-brand-orange/45 hover:shadow-warm-md hover:-translate-y-0.5 transition-all duration-300 space-y-3"
             >
               <div className="flex items-center justify-between">
@@ -397,7 +412,7 @@ export const InteractiveRollupDemo: React.FC = () => {
                 <div className="text-right shrink-0">
                   <CountingPercent
                     value={projectProgress}
-                    active={isInView}
+                    active={hierarchyInView}
                     className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-brand-orange"
                   />
                 </div>
@@ -407,8 +422,12 @@ export const InteractiveRollupDemo: React.FC = () => {
               <div className="w-full h-3 sm:h-3.5 rounded-full bg-white overflow-hidden border border-brand-peach/50 p-0.5">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={isInView ? { width: `${projectProgress}%` } : { width: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  animate={hierarchyInView ? { width: `${projectProgress}%` } : { width: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : hasInteracted ? 0.5 : 0.95,
+                    delay: shouldReduceMotion || hasInteracted ? 0 : 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="h-full rounded-full bg-brand-orange transition-[filter] duration-200 group-hover:brightness-105"
                 />
               </div>
@@ -422,8 +441,8 @@ export const InteractiveRollupDemo: React.FC = () => {
             {/* 2. Milestone Progress Bar */}
             <motion.div
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              animate={hierarchyInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="group p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl bg-surface-tier1 border-2 border-brand-peach/60 shadow-warm-xs hover:border-brand-yellow/60 hover:shadow-warm-md hover:-translate-y-0.5 transition-all duration-300 space-y-3"
             >
               <div className="flex items-center justify-between">
@@ -444,7 +463,7 @@ export const InteractiveRollupDemo: React.FC = () => {
                 <div className="text-right shrink-0">
                   <CountingPercent
                     value={milestoneProgress}
-                    active={isInView}
+                    active={hierarchyInView}
                     className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-amber-600"
                   />
                 </div>
@@ -454,8 +473,12 @@ export const InteractiveRollupDemo: React.FC = () => {
               <div className="w-full h-3 sm:h-3.5 rounded-full bg-white overflow-hidden border border-brand-peach/50 p-0.5">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={isInView ? { width: `${milestoneProgress}%` } : { width: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.75, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  animate={hierarchyInView ? { width: `${milestoneProgress}%` } : { width: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : hasInteracted ? 0.5 : 0.95,
+                    delay: shouldReduceMotion || hasInteracted ? 0 : 0.24,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="h-full rounded-full bg-brand-yellow transition-[filter] duration-200 group-hover:brightness-105"
                 />
               </div>
@@ -469,8 +492,8 @@ export const InteractiveRollupDemo: React.FC = () => {
             {/* 3. Goal Circular Progress Ring */}
             <motion.div
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              animate={hierarchyInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="group p-5 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-brand-orange-light/50 via-white to-surface-tier1 border-2 border-brand-orange/30 shadow-warm-md hover:border-brand-orange/55 hover:shadow-warm-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between gap-6"
             >
               <div className="space-y-1.5">
@@ -503,8 +526,12 @@ export const InteractiveRollupDemo: React.FC = () => {
                     strokeWidth="8"
                     strokeDasharray={ringCircumference}
                     initial={{ strokeDashoffset: ringCircumference }}
-                    animate={isInView ? { strokeDashoffset: ringOffset } : { strokeDashoffset: ringCircumference }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    animate={hierarchyInView ? { strokeDashoffset: ringOffset } : { strokeDashoffset: ringCircumference }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : hasInteracted ? 0.55 : 1.0,
+                      delay: shouldReduceMotion || hasInteracted ? 0 : 0.3,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     strokeLinecap="round"
                     fill="transparent"
                   />
@@ -514,7 +541,7 @@ export const InteractiveRollupDemo: React.FC = () => {
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                   <CountingPercent
                     value={goalProgress}
-                    active={isInView}
+                    active={hierarchyInView}
                     className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-espresso"
                   />
                   <span className="text-xs font-heading font-bold text-brand-orange uppercase tracking-wider">

@@ -33,6 +33,58 @@ interface CapabilityData {
   bgLight: string;
 }
 
+const ReloadingPercent: React.FC<{
+  value: number;
+  active: boolean;
+  suffix?: string;
+  className?: string;
+}> = ({ value, active, suffix = '%', className = '' }) => {
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(reduce ? value : 0);
+  const currentRef = useRef(reduce ? value : 0);
+
+  useEffect(() => {
+    if (reduce) {
+      currentRef.current = value;
+      setDisplay(value);
+      return;
+    }
+
+    if (!active) {
+      currentRef.current = 0;
+      setDisplay(0);
+      return;
+    }
+
+    const from = currentRef.current;
+    const to = value;
+    if (from === to) return;
+
+    let frame = 0;
+    const start = performance.now();
+    const duration = 650;
+
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const next = Math.round(from + (to - from) * eased);
+      currentRef.current = next;
+      setDisplay(next);
+      if (t < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        currentRef.current = to;
+        setDisplay(to);
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, active, reduce]);
+
+  return <span className={`tabular-nums ${className}`}>{display}{suffix}</span>;
+};
+
 export const KeyCapabilitiesPage: React.FC = () => {
   useEffect(() => {
     document.title = 'Key Capabilities — Astrav';
@@ -44,6 +96,11 @@ export const KeyCapabilitiesPage: React.FC = () => {
   // Section A: 4 Core Capabilities
   const sectionARef = useRef<HTMLElement>(null);
   const isSectionAInView = useInView(sectionARef, { once: true, amount: 0.12 });
+  const card3BarRef = useRef<HTMLDivElement>(null);
+  const isCard3BarInView = useInView(card3BarRef, { once: false, amount: 0.35 });
+  const card4RadarRef = useRef<HTMLDivElement>(null);
+  const isCard4RadarInView = useInView(card4RadarRef, { once: false, amount: 0.35 });
+  const [hoveredCard3Bar, setHoveredCard3Bar] = useState(false);
 
   // Section B: Capability Map (Hub & Spokes)
   const sectionBRef = useRef<HTMLElement>(null);
@@ -433,29 +490,57 @@ export const KeyCapabilitiesPage: React.FC = () => {
               </p>
 
               {/* Unique Visual 3: Live Interactive Progress Rollup Widget */}
-              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-3">
+              <div
+                ref={card3BarRef}
+                className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-3 transition-colors duration-200 group-hover:bg-surface-tier1/60"
+              >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-terracotta-muted uppercase tracking-wider">
                     Interactive Progress Rollup
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm sm:text-base font-heading font-extrabold text-espresso">
-                      {calculatedProgress}%
-                    </span>
+                    <ReloadingPercent
+                      value={calculatedProgress}
+                      active={isCard3BarInView}
+                      className="text-sm sm:text-base font-heading font-extrabold text-espresso"
+                    />
                     <span className="text-xs font-mono font-bold text-brand-orange bg-brand-orange-light px-1.5 py-0.5 rounded">
                       Calculated
                     </span>
                   </div>
                 </div>
 
-                {/* Animated Progress Bar */}
-                <div className="h-2.5 sm:h-3 w-full bg-brand-peach/40 rounded-full overflow-hidden p-0.5">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-brand-orange to-brand-green"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${calculatedProgress}%` }}
-                    transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                  />
+                {/* Animated Progress Bar (Resets & reloads on scroll) */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => setHoveredCard3Bar(true)}
+                  onMouseLeave={() => setHoveredCard3Bar(false)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setHoveredCard3Bar((prev) => !prev);
+                  }}
+                >
+                  <AnimatePresence>
+                    {hoveredCard3Bar && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.94, y: 4 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                        transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                        className="pointer-events-none absolute -top-7 right-0 z-20 rounded-md bg-espresso px-2 py-1 text-[11px] font-mono font-bold text-white shadow-sm whitespace-nowrap"
+                      >
+                        {calculatedProgress}% · {autoTasks.filter((t) => t.done).length}/3 Tasks
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div className="h-2.5 sm:h-3 w-full bg-brand-peach/40 rounded-full overflow-hidden p-0.5">
+                    <motion.div
+                      className="h-full rounded-full bg-gradient-to-r from-amber-400 via-brand-orange to-brand-green transition-[filter] duration-200 hover:brightness-105"
+                      initial={{ width: 0 }}
+                      animate={{ width: isCard3BarInView || shouldReduceMotion ? `${calculatedProgress}%` : 0 }}
+                      transition={{ duration: shouldReduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </div>
                 </div>
 
                 {/* Interactive Task Checkboxes */}
@@ -537,7 +622,10 @@ export const KeyCapabilitiesPage: React.FC = () => {
               </p>
 
               {/* Unique Visual 4: Team Pulse Matrix */}
-              <div className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-2.5">
+              <div
+                ref={card4RadarRef}
+                className="bg-surface-ambient rounded-2xl p-3 sm:p-4 border border-brand-peach/60 space-y-2.5 transition-colors duration-200 group-hover:bg-surface-tier1/60"
+              >
                 <div className="text-xs font-mono font-bold text-terracotta-muted uppercase tracking-wider mb-1 flex items-center justify-between">
                   <span>Department Pulse Radar</span>
                   <span className="text-brand-green font-semibold">Updated 1m ago</span>
@@ -560,9 +648,12 @@ export const KeyCapabilitiesPage: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="w-2 h-2 rounded-full bg-brand-green" />
-                    <span className="text-xs font-mono font-bold text-brand-green">
-                      92% Done
-                    </span>
+                    <ReloadingPercent
+                      value={92}
+                      active={isCard4RadarInView}
+                      suffix="% Done"
+                      className="text-xs font-mono font-bold text-brand-green"
+                    />
                   </div>
                 </div>
 
@@ -923,7 +1014,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
       {/* 4. SECTION C: FROM EVERYDAY WORK TO CLEAR RESULTS (BEFORE & AFTER DIAGRAM) */}
       <section
         ref={sectionCRef}
-        className="pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-[1520px] 2xl:max-w-[1600px] mx-auto w-full text-left"
+        className="pt-4 sm:pt-6 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-[1520px] 2xl:max-w-[1600px] mx-auto w-full text-left"
       >
         <div className="text-left w-full max-w-4xl mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
           <motion.h2
@@ -983,14 +1074,14 @@ export const KeyCapabilitiesPage: React.FC = () => {
           {/* PANEL 1: BEFORE ASTRAV */}
           {(activeTab === 'both' || activeTab === 'before') && (
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
               animate={
                 isSectionCInView || shouldReduceMotion
-                  ? { opacity: 1, x: 0 }
-                  : { opacity: 0, x: -24 }
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }
               }
-              transition={{ duration: 0.55 }}
-              className="w-full bg-white/80 rounded-3xl p-6 sm:p-8 border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between relative overflow-hidden"
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full bg-white/80 rounded-3xl p-6 sm:p-8 border border-brand-peach/80 shadow-warm-sm hover:-translate-y-1 hover:shadow-warm-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
             >
               {/* Top Pill */}
               <div className="flex items-center justify-between mb-6">
@@ -1072,14 +1163,14 @@ export const KeyCapabilitiesPage: React.FC = () => {
           {/* PANEL 2: WITH ASTRAV */}
           {(activeTab === 'both' || activeTab === 'after') && (
             <motion.div
-              initial={{ opacity: 0, x: 24 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
               animate={
                 isSectionCInView || shouldReduceMotion
-                  ? { opacity: 1, x: 0 }
-                  : { opacity: 0, x: 24 }
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }
               }
-              transition={{ duration: 0.55 }}
-              className="w-full bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-orange/40 shadow-warm-lg flex flex-col justify-between relative overflow-hidden"
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-orange/40 shadow-warm-lg hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
             >
               {/* Subtle Brand Ambient Glow */}
               <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-brand-orange-light/60 blur-2xl pointer-events-none" />
@@ -1164,7 +1255,7 @@ export const KeyCapabilitiesPage: React.FC = () => {
       </section>
 
       {/* 5. FINAL CTA SECTION */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-12 max-w-5xl mx-auto w-full text-center">
+      <section className="pt-4 sm:pt-6 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-12 max-w-5xl mx-auto w-full text-center">
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}

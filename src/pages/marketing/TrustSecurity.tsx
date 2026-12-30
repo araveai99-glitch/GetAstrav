@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -30,17 +30,18 @@ export const TrustSecurity: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[88px] sm:pt-24 lg:pt-20 pb-8 sm:pb-12 flex flex-col space-y-10 sm:space-y-12 selection:bg-brand-orange selection:text-white">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-[60px] pt-[80px] sm:pt-20 lg:pt-16 pb-6 sm:pb-10 flex flex-col space-y-6 sm:space-y-8 selection:bg-brand-orange selection:text-white">
       {/* ==================================================================== */}
       {/* HERO SECTION: Balanced two-column split layout on desktop, stacked on mobile */}
       {/* ==================================================================== */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-8 xl:gap-12 mb-2 sm:mb-4 lg:mb-6 w-full">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-7 lg:gap-8 xl:gap-12 w-full">
         {/* Left Column: Heading and Supporting Text */}
         <div className="w-full lg:w-[46%] xl:w-[44%] 2xl:w-[42%] text-left space-y-3 sm:space-y-4 shrink-0">
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl min-[360px]:text-[32px] min-[390px]:text-[36px] min-[430px]:text-[40px] sm:text-5xl lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold text-espresso tracking-tight font-heading leading-[1.14] text-left"
           >
             Enterprise Trust, Security & <br className="hidden sm:inline" />
@@ -48,22 +49,23 @@ export const TrustSecurity: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="text-base min-[375px]:text-lg sm:text-xl text-terracotta leading-relaxed font-normal max-w-lg text-left"
           >
             Astrav is built from the ground up for high-growth tech organizations and security-conscious leadership. We ensure mathematical precision in your execution without compromising your data boundaries.
           </motion.p>
 
           <div className="pt-1.5 sm:pt-2 flex items-center">
-            <motion.div whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}>
+            <motion.div whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}>
               <Link
                 to="/contact"
-                className="btn-brand-primary px-6 py-3 rounded-xl text-sm font-heading font-bold shadow-md shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2 cursor-pointer"
+                className="group btn-brand-primary px-6 py-3 rounded-xl text-sm font-heading font-bold shadow-md shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 <span>Request Security Review</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
           </div>
@@ -71,9 +73,10 @@ export const TrustSecurity: React.FC = () => {
 
         {/* Right Column: Prominent Trust & Security Supporting Visual */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12, scale: shouldReduceMotion ? 1 : 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="w-full lg:w-[54%] xl:w-[56%] 2xl:w-[58%] flex items-center justify-center lg:justify-end"
         >
           <picture className="block w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[960px] 2xl:max-w-[1040px] overflow-hidden lg:overflow-visible">
@@ -103,30 +106,42 @@ export const TrustSecurity: React.FC = () => {
       </div>
 
       {/* Section 2: Four Core Security Pillars */}
-      <div className="!mt-8 sm:!mt-10 lg:!mt-12 space-y-4 sm:space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         <div className="text-left w-full max-w-5xl space-y-1.5 sm:space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left"
+          >
             Four Pillars of Enterprise Protection.
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left"
+          >
             How Astrav safeguards organizational integrity, cross-team boundaries, and strategic assets.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.4, delay: 0.05 }}
-            className="p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:shadow-warm-md hover:border-brand-peach transition-all min-w-0 cursor-pointer"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="group p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/45 transition-all duration-300 min-w-0 cursor-pointer"
           >
             <div>
-              <div className="mb-3.5 sm:mb-4">
+              <div className="mb-3.5 sm:mb-4 transition-transform duration-200 group-hover:scale-105 origin-left">
                 <IllustratedCardBadge variant="control" size="md" />
               </div>
-              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2">
+              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 group-hover:text-brand-orange transition-colors duration-200">
                 Deterministic Pod Isolation
               </h3>
               <p className="text-sm text-terracotta leading-relaxed">
@@ -139,18 +154,18 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.4, delay: 0.12 }}
-            className="p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:shadow-warm-md hover:border-brand-peach transition-all min-w-0 cursor-pointer"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.11, ease: [0.22, 1, 0.36, 1] }}
+            className="group p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-green/45 transition-all duration-300 min-w-0 cursor-pointer"
           >
             <div>
-              <div className="mb-3.5 sm:mb-4">
+              <div className="mb-3.5 sm:mb-4 transition-transform duration-200 group-hover:scale-105 origin-left">
                 <IllustratedCardBadge variant="teams" size="md" />
               </div>
-              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2">
+              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 group-hover:text-brand-green transition-colors duration-200">
                 Row-Level RBAC Controls
               </h3>
               <p className="text-sm text-terracotta leading-relaxed">
@@ -163,18 +178,18 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.4, delay: 0.19 }}
-            className="p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:shadow-warm-md hover:border-brand-peach transition-all min-w-0 cursor-pointer"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.17, ease: [0.22, 1, 0.36, 1] }}
+            className="group p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-yellow/60 transition-all duration-300 min-w-0 cursor-pointer"
           >
             <div>
-              <div className="mb-3.5 sm:mb-4">
+              <div className="mb-3.5 sm:mb-4 transition-transform duration-200 group-hover:scale-105 origin-left">
                 <IllustratedCardBadge variant="progress" size="md" />
               </div>
-              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2">
+              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 group-hover:text-amber-800 transition-colors duration-200">
                 Immutable Audit Logging
               </h3>
               <p className="text-sm text-terracotta leading-relaxed">
@@ -187,18 +202,18 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.4, delay: 0.26 }}
-            className="p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:shadow-warm-md hover:border-brand-peach transition-all min-w-0 cursor-pointer"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.23, ease: [0.22, 1, 0.36, 1] }}
+            className="group p-4.5 min-[375px]:p-5 sm:p-6 bg-white rounded-3xl border border-brand-peach/80 shadow-warm-sm flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-md hover:border-brand-orange/45 transition-all duration-300 min-w-0 cursor-pointer"
           >
             <div>
-              <div className="mb-3.5 sm:mb-4">
+              <div className="mb-3.5 sm:mb-4 transition-transform duration-200 group-hover:scale-105 origin-left">
                 <IllustratedCardBadge variant="governance" size="md" />
               </div>
-              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2">
+              <h3 className="font-heading font-extrabold text-[18px] sm:text-xl text-espresso mb-1.5 sm:mb-2 group-hover:text-brand-orange transition-colors duration-200">
                 Continuous Encryption & SLA
               </h3>
               <p className="text-sm text-terracotta leading-relaxed">
@@ -213,14 +228,26 @@ export const TrustSecurity: React.FC = () => {
       </div>
 
       {/* Section 3: Interactive Security Architecture Matrix */}
-      <div className="!mt-8 sm:!mt-10 lg:!mt-12 space-y-4 sm:space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         <div className="text-left w-full max-w-5xl space-y-1 sm:space-y-1.5">
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left"
+          >
             Enterprise Security Architecture Matrix.
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left"
+          >
             Select a dimension to inspect Astrav’s security controls, encryption specifications, and operational safeguards.
-          </p>
+          </motion.p>
         </div>
 
         {/* Tab Controls */}
@@ -237,12 +264,12 @@ export const TrustSecurity: React.FC = () => {
               <motion.button
                 key={tab.id}
                 type="button"
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                 onClick={() => setActiveCategory(tab.id as any)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-heading font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-heading font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-brand-orange text-white border-brand-orange shadow-warm-xs font-bold'
-                    : 'bg-white text-espresso border-brand-peach/70 hover:border-brand-peach hover:bg-surface-tier1'
+                    : 'bg-white text-espresso border-brand-peach/70 hover:border-brand-orange/40 hover:bg-surface-tier1 hover:-translate-y-0.5'
                 }`}
               >
                 <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-terracotta'}`} />
@@ -253,13 +280,22 @@ export const TrustSecurity: React.FC = () => {
         </div>
 
         {/* Tab Content Cards */}
-        <div className="bg-white rounded-3xl border border-brand-peach/80 p-5 sm:p-7 lg:p-8 shadow-warm-md">
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12, scale: shouldReduceMotion ? 1 : 0.99 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="bg-white rounded-3xl border border-brand-peach/80 p-4 sm:p-6 lg:p-8 shadow-warm-md"
+        >
+          <AnimatePresence mode="wait">
           {activeCategory === 'protection' && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              key="protection"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
             >
               <motion.div
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -307,10 +343,12 @@ export const TrustSecurity: React.FC = () => {
 
           {activeCategory === 'access' && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              key="access"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
             >
               <motion.div
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -358,10 +396,12 @@ export const TrustSecurity: React.FC = () => {
 
           {activeCategory === 'audit' && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              key="audit"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
             >
               <motion.div
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -409,10 +449,12 @@ export const TrustSecurity: React.FC = () => {
 
           {activeCategory === 'infra' && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              key="infra"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.99 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
             >
               <motion.div
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -457,28 +499,41 @@ export const TrustSecurity: React.FC = () => {
               </motion.div>
             </motion.div>
           )}
-        </div>
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Section 4: Role-Based Access Control Breakdown */}
-      <div className="!mt-8 sm:!mt-10 lg:!mt-12 space-y-4 sm:space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         <div className="text-left w-full max-w-5xl space-y-1 sm:space-y-1.5">
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left">
+          <motion.h2
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-2xl sm:text-3xl font-heading font-extrabold text-espresso tracking-tight text-left"
+          >
             Role-Based Access Control (RBAC) Matrix.
-          </h2>
-          <p className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-sm sm:text-base text-terracotta leading-relaxed max-w-3xl text-left"
+          >
             Astrav lets leadership invite cross-functional members and external agencies without compromising strategic visibility.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.35, delay: 0.04 }}
-            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:border-brand-peach hover:shadow-warm-sm transition-all"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:-translate-y-1 hover:border-brand-orange/45 hover:shadow-warm-md transition-all duration-300"
           >
             <div className="flex items-center justify-between">
               <span className="font-heading font-extrabold text-base text-espresso">Organization Owner</span>
@@ -500,12 +555,12 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.35, delay: 0.1 }}
-            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:border-brand-peach hover:shadow-warm-sm transition-all"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:-translate-y-1 hover:border-brand-peach hover:shadow-warm-md transition-all duration-300"
           >
             <div className="flex items-center justify-between">
               <span className="font-heading font-extrabold text-base text-espresso">Executive Observer</span>
@@ -527,12 +582,12 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.35, delay: 0.16 }}
-            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:border-brand-peach hover:shadow-warm-sm transition-all"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:-translate-y-1 hover:border-brand-green/45 hover:shadow-warm-md transition-all duration-300"
           >
             <div className="flex items-center justify-between">
               <span className="font-heading font-extrabold text-base text-espresso">Pod Lead</span>
@@ -554,12 +609,12 @@ export const TrustSecurity: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-            transition={{ duration: 0.35, delay: 0.22 }}
-            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:border-brand-peach hover:shadow-warm-sm transition-all"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.12 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="p-5 rounded-2xl bg-white border border-brand-peach/80 shadow-warm-xs space-y-3 cursor-pointer hover:-translate-y-1 hover:border-brand-yellow/60 hover:shadow-warm-md transition-all duration-300"
           >
             <div className="flex items-center justify-between">
               <span className="font-heading font-extrabold text-base text-espresso">External Partner</span>
@@ -584,11 +639,11 @@ export const TrustSecurity: React.FC = () => {
 
       {/* Section 5: Trust CTA Banner */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14, scale: shouldReduceMotion ? 1 : 0.99 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
-        className="!mt-8 sm:!mt-10 lg:!mt-12 rounded-3xl bg-gradient-to-r from-[#fffbf7] via-[#fff5ee] to-[#fef2e8] p-6 sm:p-8 lg:p-10 border-2 border-brand-peach/80 shadow-warm-lg relative overflow-hidden"
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-3xl bg-gradient-to-r from-[#fffbf7] via-[#fff5ee] to-[#fef2e8] p-6 sm:p-8 lg:p-10 border-2 border-brand-peach/80 shadow-warm-lg relative overflow-hidden"
       >
         <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4 text-left">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold tracking-tight text-espresso">
@@ -598,13 +653,13 @@ export const TrustSecurity: React.FC = () => {
             Our enterprise solutions team is prepared to complete vendor security questionnaires, supply our SOC2 alignment package, and execute custom enterprise data processing agreements (DPAs).
           </p>
           <div className="pt-1.5 sm:pt-2 flex items-center">
-            <motion.div whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}>
+            <motion.div whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}>
               <Link
                 to="/contact"
-                className="btn-brand-primary px-6 py-3 rounded-xl text-sm font-heading font-bold shadow-md shadow-brand-orange/30 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2 cursor-pointer"
+                className="group btn-brand-primary px-6 py-3 rounded-xl text-sm font-heading font-bold shadow-md shadow-brand-orange/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 <span>Contact Security Solutions</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
           </div>
